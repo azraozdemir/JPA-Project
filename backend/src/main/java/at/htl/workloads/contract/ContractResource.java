@@ -43,6 +43,18 @@ public class ContractResource {
         return contractService.findById(id);
     }
 
+    @PUT
+    @Path("/{id}/plan")
+    public ContractDto changePlan(@PathParam("id") Long id, @Valid @NotNull ChangePlanDto dto) {
+        return contractService.changePlan(id, dto);
+    }
+
+    @PUT
+    @Path("/{id}/cancel")
+    public ContractDto cancel(@PathParam("id") Long id, @Valid @NotNull CancelContractDto dto) {
+        return contractService.cancel(id, dto);
+    }
+
     @GET
     @Path("/{id}/payments")
     public List<PaymentDto> findPayments(@PathParam("id") Long id) {

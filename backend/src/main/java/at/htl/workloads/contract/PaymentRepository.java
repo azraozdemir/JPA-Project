@@ -57,6 +57,19 @@ public class PaymentRepository {
         return sum;
     }
 
+    public boolean existsBookedFrom(Long contractId, YearMonth fromMonth) {
+        return em.createQuery("""
+                        SELECT COUNT(p) FROM Payment p
+                        WHERE p.contract.id = :contractId
+                          AND p.billingMonth >= :fromMonth
+                          AND p.status = :status
+                        """, Long.class)
+                .setParameter("contractId", contractId)
+                .setParameter("fromMonth", fromMonth)
+                .setParameter("status", PaymentStatus.BOOKED)
+                .getSingleResult() > 0;
+    }
+
     public void persist(Payment payment) {
         em.persist(payment);
     }

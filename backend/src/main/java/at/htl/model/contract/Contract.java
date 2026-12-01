@@ -79,6 +79,63 @@ public class Contract {
         payments.add(payment);
     }
 
+    public void changePlan(MembershipPlan newPlan, YearMonth fromMonth) {
+        if (status == ContractStatus.CANCELLED) {
+            throw new BusinessException("Gekündigter Vertrag kann nicht mehr geändert werden");
+        }
+        if (isSamePlan(plan, newPlan)) {
+            throw new BusinessException("Tarif ist bereits gewählt");
+        }
+        planPeriods.removeIf(period -> !period.getValidFrom().isBefore(fromMonth));
+
+        PlanPeriod previous = findPlanPeriod(fromMonth.minusMonths(1));
+        if (previous != null && isSamePlan(previous.getPlan(), newPlan)) {
+            previous.setValidTo(null);
+        } else {
+            if (previous != null) {
+                previous.setValidTo(fromMonth.minusMonths(1));
+            }
+            planPeriods.add(new PlanPeriod(newPlan, fromMonth, null));
+        }
+        this.plan = newPlan;
+    }
+
+    public void cancel(LocalDate endDate) {
+        if (status == ContractStatus.CANCELLED) {
+            throw new BusinessException("Vertrag ist bereits gekündigt");
+        }
+        if (endDate.isBefore(startDate)) {
+            throw new BusinessException("Vertragsende " + endDate + " liegt vor dem Vertragsbeginn " + startDate);
+        }
+        YearMonth endMonth = YearMonth.from(endDate);
+        planPeriods.removeIf(period -> period.getValidFrom().isAfter(endMonth));
+
+        PlanPeriod last = null;
+        for (PlanPeriod period : planPeriods) {
+            if (period.getValidTo() == null || period.getValidTo().isAfter(endMonth)) {
+                period.setValidTo(endMonth);
+            }
+            if (last == null || period.getValidFrom().isAfter(last.getValidFrom())) {
+                last = period;
+            }
+        }
+        if (last != null) {
+            this.plan = last.getPlan();
+        }
+        this.endDate = endDate;
+        this.status = ContractStatus.CANCELLED;
+    }
+
+    private static boolean isSamePlan(MembershipPlan a, MembershipPlan b) {
+        if (a == b) {
+            return true;
+        }
+        if (a == null || b == null || a.getId() == null) {
+            return false;
+        }
+        return a.getId().equals(b.getId());
+    }
+
     public PlanPeriod findPlanPeriod(YearMonth month) {
         for (PlanPeriod period : planPeriods) {
             if (period.contains(month)) {
