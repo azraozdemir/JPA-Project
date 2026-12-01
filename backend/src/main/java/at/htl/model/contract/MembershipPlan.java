@@ -10,11 +10,6 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-/**
- * Tarif, z. B. Basic oder Premium. Tabelle {@code gymflow.membership_plan}.
- * Sobald ein Tarif von einem Vertrag oder einer Zahlung verwendet wird, ist er unveränderlich;
- * Preisänderungen erfolgen über einen neuen Tarif (Prüfung im Service, #11).
- */
 @Entity
 public class MembershipPlan {
 

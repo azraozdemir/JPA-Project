@@ -19,12 +19,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 
-/**
- * Zahlung zu einem Vertrag (Detail von {@link Contract}). Tabelle {@code gymflow.payment}.
- * Gehört zu genau einem Abrechnungsmonat und speichert den Tarif dieses Monats
- * (nicht den Tarif zum Zahlungsdatum). Zahlungen werden nie gelöscht, nur storniert.
- * Anlegen nur über {@link Contract#addPayment(Payment)}.
- */
 @Entity
 public class Payment {
 

@@ -9,11 +9,6 @@ import jakarta.persistence.ManyToOne;
 
 import java.time.YearMonth;
 
-/**
- * Zeitraum in ganzen Monaten, in dem ein Tarif für einen Vertrag gilt.
- * {@code validTo} ist einschließlich (letzter gültiger Monat), {@code null} = unbefristet.
- * Gespeichert in der Tabelle {@code gymflow.contract_plan_period}.
- */
 @Embeddable
 public class PlanPeriod {
 
@@ -36,9 +31,6 @@ public class PlanPeriod {
         this.validTo = validTo;
     }
 
-    /**
-     * Liegt der Monat in diesem Zeitraum? {@code validFrom} und {@code validTo} gehören dazu.
-     */
     public boolean contains(YearMonth month) {
         if (month.isBefore(validFrom)) {
             return false;

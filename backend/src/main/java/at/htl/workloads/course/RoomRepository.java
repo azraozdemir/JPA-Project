@@ -7,11 +7,6 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Vorlage für ein Repository: {@code @ApplicationScoped}, {@link EntityManager} per Konstruktor,
- * Abfragen in JPQL als {@code TypedQuery} (Entity- und Feldnamen aus Java, nicht Tabellennamen).
- * Keine Criteria API, keine {@code @NamedQuery}, kein Panache.
- */
 @ApplicationScoped
 public class RoomRepository {
 

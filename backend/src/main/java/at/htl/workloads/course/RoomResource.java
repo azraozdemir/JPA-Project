@@ -16,10 +16,6 @@ import jakarta.ws.rs.core.Context;
 import java.net.URI;
 import java.util.List;
 
-/**
- * Vorlage für eine Resource. Der Pfad ist relativ zu {@code /api} (siehe {@code GymFlowApplication}),
- * also {@code /api/rooms}. Die Resource ruft nur den Service auf und gibt DTOs zurück.
- */
 @Path("/rooms")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)

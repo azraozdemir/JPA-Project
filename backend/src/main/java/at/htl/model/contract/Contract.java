@@ -22,13 +22,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Vertrag zwischen Mitglied und Tarif (Master von {@link Payment}). Tabelle {@code gymflow.contract}.
- * Welcher Tarif in welchem Monat gilt, steht in den Tarifzeiträumen ({@link PlanPeriod});
- * {@code plan} ist der zuletzt gewählte Tarif.
- * Zahlungen: nur {@code CascadeType.PERSIST}, bewusst ohne {@code orphanRemoval} und ohne {@code REMOVE},
- * damit historische Zahlungen nie verschwinden. Es gibt kein {@code removePayment()}.
- */
 @Entity
 public class Contract {
 
@@ -62,9 +55,6 @@ public class Contract {
     protected Contract() {
     }
 
-    /**
-     * Neuer Vertrag; der Tarif gilt unbefristet ab dem Monat des Vertragsbeginns.
-     */
     public Contract(Member member, MembershipPlan plan, LocalDate startDate) {
         this.member = member;
         this.plan = plan;
@@ -72,12 +62,6 @@ public class Contract {
         this.planPeriods.add(new PlanPeriod(plan, YearMonth.from(startDate), null));
     }
 
-    /**
-     * Fügt eine Zahlung hinzu: setzt beide Seiten der Beziehung und den Tarif des Abrechnungsmonats
-     * (nicht den Tarif zum Zahlungsdatum).
-     *
-     * @throws BusinessException wenn der Abrechnungsmonat außerhalb der Vertragslaufzeit liegt
-     */
     public void addPayment(Payment payment) {
         YearMonth billingMonth = payment.getBillingMonth();
         if (billingMonth == null) {
@@ -95,9 +79,6 @@ public class Contract {
         payments.add(payment);
     }
 
-    /**
-     * Liefert den Tarifzeitraum, der im angegebenen Monat gilt, oder {@code null}, wenn keiner gilt.
-     */
     public PlanPeriod findPlanPeriod(YearMonth month) {
         for (PlanPeriod period : planPeriods) {
             if (period.contains(month)) {
@@ -107,10 +88,6 @@ public class Contract {
         return null;
     }
 
-    /**
-     * Aktiv an einem Tag: Vertragsbeginn erreicht und Vertragsende nicht überschritten (oder nicht gesetzt).
-     * Gilt auch für gekündigte Verträge bis zu ihrem Enddatum.
-     */
     public boolean isActiveOn(LocalDate day) {
         if (day.isBefore(startDate)) {
             return false;
@@ -121,9 +98,6 @@ public class Contract {
         return !day.isAfter(endDate);
     }
 
-    /**
-     * Aktiv in einem Monat: an mindestens einem Tag des Monats aktiv.
-     */
     public boolean isActiveIn(YearMonth month) {
         if (startDate.isAfter(month.atEndOfMonth())) {
             return false;
@@ -150,12 +124,10 @@ public class Contract {
         this.plan = plan;
     }
 
-    /** Veränderbare Liste der Tarifzeiträume (Tarifwechsel in #12). */
     public List<PlanPeriod> getPlanPeriods() {
         return planPeriods;
     }
 
-    /** Nur lesend; neue Zahlungen über {@link #addPayment(Payment)}. */
     public List<Payment> getPayments() {
         return Collections.unmodifiableList(payments);
     }

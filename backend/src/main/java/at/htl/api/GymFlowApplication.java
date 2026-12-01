@@ -11,4 +11,5 @@ import org.eclipse.microprofile.openapi.annotations.info.Info;
         version = "1.0",
         description = "Fitnessstudio-Verwaltung (DBI JPA.05)"))
 public class GymFlowApplication extends Application {
+
 }
