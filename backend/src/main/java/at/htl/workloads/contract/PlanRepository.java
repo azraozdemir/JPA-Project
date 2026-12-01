@@ -64,6 +64,7 @@ public class PlanRepository {
         return em.createQuery("""
                         SELECT COUNT(c) FROM Contract c JOIN c.planPeriods pp
                         WHERE pp.plan.id = :planId
+                          AND c.startDate <= :today
                           AND (c.endDate IS NULL OR c.endDate >= :today)
                           AND (pp.validTo IS NULL OR pp.validTo >= :month)
                         """, Long.class)

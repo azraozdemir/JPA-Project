@@ -3,6 +3,7 @@ package at.htl.workloads.course;
 import at.htl.error.BusinessException;
 import at.htl.error.NotFoundException;
 import at.htl.model.course.Room;
+import jakarta.ws.rs.BadRequestException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -67,6 +68,14 @@ class RoomServiceTest {
 
         assertThrows(BusinessException.class,
                 () -> roomService.create(new CreateRoomDto("Spinning", 12)));
+        verify(roomRepository, never()).persist(any());
+    }
+
+    @Test
+    void create_withoutValidInput_throwsBadRequestAndPersistsNothing() {
+        assertThrows(BadRequestException.class, () -> roomService.create(null));
+        assertThrows(BadRequestException.class, () -> roomService.create(new CreateRoomDto(" ", 10)));
+        assertThrows(BadRequestException.class, () -> roomService.create(new CreateRoomDto("Yoga", 0)));
         verify(roomRepository, never()).persist(any());
     }
 }

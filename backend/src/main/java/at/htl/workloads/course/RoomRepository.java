@@ -3,7 +3,9 @@ package at.htl.workloads.course;
 import at.htl.model.course.Room;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,8 +23,27 @@ public class RoomRepository {
                 .getResultList();
     }
 
+    public List<Room> findAvailable(LocalDateTime start, LocalDateTime end, int minCapacity) {
+        return em.createQuery("""
+                        SELECT r FROM Room r
+                        WHERE r.capacity >= :minCapacity
+                          AND NOT EXISTS (
+                              SELECT 1 FROM CourseSession s
+                              WHERE s.room = r AND s.startTime < :end AND s.endTime > :start)
+                        ORDER BY r.name
+                        """, Room.class)
+                .setParameter("minCapacity", minCapacity)
+                .setParameter("start", start)
+                .setParameter("end", end)
+                .getResultList();
+    }
+
     public Optional<Room> findById(Long id) {
         return Optional.ofNullable(em.find(Room.class, id));
+    }
+
+    public Optional<Room> findByIdForUpdate(Long id) {
+        return Optional.ofNullable(em.find(Room.class, id, LockModeType.PESSIMISTIC_WRITE));
     }
 
     public boolean existsByName(String name) {
