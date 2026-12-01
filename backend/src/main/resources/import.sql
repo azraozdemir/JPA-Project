@@ -1,0 +1,2 @@
+-- Seed-Daten fuer dev und test (Inhalt folgt in #20).
+-- Tabellen schema-qualifiziert ansprechen, z. B. gymflow.room.
