@@ -1,0 +1,65 @@
+<h1>Vorlage: Räume</h1>
+<p class="hint">Beispiel für Lesen (httpResource), Schreiben (HttpClient) und Signal Forms.</p>
+
+<section>
+  <h2>Neuen Raum anlegen</h2>
+  <form [formRoot]="roomForm" class="room-form">
+    <label>
+      Name
+      <input type="text" [formField]="roomForm.name" />
+    </label>
+    @if (roomForm.name().touched()) {
+      @for (error of roomForm.name().errors(); track error.kind) {
+        <small class="field-error">{{ error.message }}</small>
+      }
+    }
+
+    <label>
+      Kapazität
+      <input type="number" [formField]="roomForm.capacity" />
+    </label>
+    @if (roomForm.capacity().touched()) {
+      @for (error of roomForm.capacity().errors(); track error.kind) {
+        <small class="field-error">{{ error.message }}</small>
+      }
+    }
+
+    <button type="submit" [disabled]="roomForm().submitting()">Speichern</button>
+  </form>
+
+  @if (lastCreated(); as room) {
+    <p class="success">Raum „{{ room.name }}“ wurde angelegt (ID {{ room.id }}).</p>
+  }
+</section>
+
+<section>
+  <h2>Räume ({{ roomList().length }}, Gesamtkapazität {{ totalCapacity() }})</h2>
+  @if (rooms.isLoading()) {
+    <p>Lädt …</p>
+  } @else if (rooms.error()) {
+    <p>Die Räume konnten nicht geladen werden.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Kapazität</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (room of roomList(); track room.id) {
+          <tr>
+            <td>{{ room.id }}</td>
+            <td>{{ room.name }}</td>
+            <td>{{ room.capacity }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">Noch keine Räume vorhanden.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

@@ -5,10 +5,6 @@ import jakarta.ws.rs.core.Application;
 import org.eclipse.microprofile.openapi.annotations.OpenAPIDefinition;
 import org.eclipse.microprofile.openapi.annotations.info.Info;
 
-/**
- * Legt das gemeinsame Präfix {@code /api} für alle REST-Endpoints fest.
- * Resources geben ihren Pfad deshalb ohne {@code /api} an, z. B. {@code @Path("/rooms")}.
- */
 @ApplicationPath("/api")
 @OpenAPIDefinition(info = @Info(
         title = "GymFlow API",

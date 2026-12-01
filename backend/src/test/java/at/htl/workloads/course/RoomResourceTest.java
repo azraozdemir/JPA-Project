@@ -11,23 +11,7 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.notNullValue;
 
-/**
- * VORLAGE Integrationstest (#4): {@code @QuarkusTest} startet die Anwendung gegen die lokale
- * PostgreSQL-Datenbank, REST Assured ruft echte Endpoints unter {@code /api/...} auf.
- * <p>
- * Hier werden <b>fachliche JPQL-Queries über ihren REST-Endpoint</b> getestet
- * (Statistiken, freie Räume, Terminliste mit freien Plätzen …) – nicht im Persistenztest.
- * <p>
- * Regeln:
- * <ul>
- *   <li>Jeder Test legt seine Daten selbst an (über die API) und verlässt sich nicht auf {@code import.sql}.</li>
- *   <li>REST-Aufrufe laufen nicht in einer Test-Transaktion, die Daten bleiben bis zum nächsten Start
- *       in der Datenbank. Deshalb <b>eindeutige Testwerte</b> verwenden ({@link #unique(String)}),
- *       damit sich Tests nicht gegenseitig stören.</li>
- *   <li>Bei Listen nicht auf eine exakte Anzahl prüfen, sondern ob die eigenen Daten enthalten sind.</li>
- *   <li>Fehlerfälle prüfen Statuscode <b>und</b> das JSON-Format {@code {status, message}}.</li>
- * </ul>
- */
+
 @QuarkusTest
 class RoomResourceTest {
 

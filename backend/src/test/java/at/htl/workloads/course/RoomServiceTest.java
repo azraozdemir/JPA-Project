@@ -20,18 +20,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/**
- * VORLAGE Unit-Test (#4): testet einen Service ohne Quarkus und ohne Datenbank.
- * <ul>
- *   <li>{@code @ExtendWith(MockitoExtension.class)} – reines JUnit mit Mockito, <b>kein</b> {@code @QuarkusTest}</li>
- *   <li>{@code @Mock} für jedes Repository bzw. jeden anderen Service, den der Service im Konstruktor bekommt</li>
- *   <li>{@code @InjectMocks} erzeugt den Service über seinen Konstruktor
- *       (alternativ: {@code new RoomService(roomRepository)} in einer {@code @BeforeEach}-Methode)</li>
- *   <li><b>Keine</b> Quarkus-Mockito-Integration (deren Mock-Annotation für {@code @QuarkusTest} verwenden wir nicht)</li>
- * </ul>
- * Pro Test: Verhalten der Mocks mit {@code when(...)} festlegen, Service aufrufen,
- * Ergebnis prüfen und ggf. mit {@code verify(...)} kontrollieren, was ans Repository ging.
- */
+
 @ExtendWith(MockitoExtension.class)
 class RoomServiceTest {
 

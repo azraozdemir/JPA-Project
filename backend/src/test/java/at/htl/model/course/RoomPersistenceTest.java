@@ -14,30 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * VORLAGE Persistenztest (#4): {@code @QuarkusTest} mit direkt injiziertem {@link EntityManager},
- * <b>ohne REST-Aufruf</b>.
- * <p>
- * Nur für gezielte <b>Mapping- oder Constraint-Tests</b>, z. B. Vererbung über {@code Person} (#21),
- * Composite Key gegen Doppelbuchungen (#24), Cascade bei Zahlungen und {@code YearMonth}-Converter (#22).
- * <b>Fachliche Queries werden hier nicht getestet</b>, sondern über ihren REST-Endpoint.
- * <p>
- * Regeln:
- * <ul>
- *   <li>{@code @TestTransaction}: jeder Test läuft in einer Transaktion, die am Ende zurückgerollt wird –
- *       die Datenbank bleibt unverändert.</li>
- *   <li>Daten im Test selbst anlegen, nicht auf {@code import.sql} verlassen.</li>
- *   <li>{@code em.flush()} schickt das SQL wirklich an PostgreSQL (erst dann greifen DB-Constraints),
- *       {@code em.clear()} leert den Persistence Context, damit {@code em.find(...)} neu aus der
- *       Datenbank lädt und nicht das Objekt aus dem Cache zurückgibt.</li>
- *   <li>Constraint-Test: {@code persist(...)} <b>und</b> {@code flush()} gemeinsam in {@code assertThrows(PersistenceException.class, ...)}
- *       packen. Bei {@code IDENTITY}-IDs schickt Hibernate das INSERT schon beim {@code persist()} an die Datenbank,
- *       der Fehler kommt also dort und nicht erst beim {@code flush()}. Die eigentliche Ursache ist eine
- *       {@code org.hibernate.exception.ConstraintViolationException} (siehe Beispiel unten).
- *       Danach <b>{@code em.clear()}</b> aufrufen: {@code @TestTransaction} macht vor dem Rollback noch ein
- *       {@code flush()}, und der fehlgeschlagene Datensatz würde sonst einen zweiten Fehler auslösen.</li>
- * </ul>
- */
+
 @QuarkusTest
 class RoomPersistenceTest {
 

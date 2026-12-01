@@ -249,7 +249,7 @@ Technische Vorgaben:
 
 **Backend:** Java 25, Quarkus-Plattform **3.35.4** (`io.quarkus.platform:quarkus-bom`, wie in den Starter-Projekten des Unterrichts) mit Hibernate ORM 7.3.4, PostgreSQL 18
 
-Maven-Abhängigkeiten (Versionen verwaltet über die Quarkus-BOM 3.35.4):
+Maven-Abhängigkeiten (Versionen verwaltet über die Quarkus-BOM 4.0.1):
 
 | Zweck | `groupId:artifactId` |
 |---|---|
@@ -285,7 +285,7 @@ Diese Datenbank ist **lokal und entbehrlich**: Beim Start und bei jedem Testlauf
 
 Alle Tabellen liegen im PostgreSQL-Schema **`gymflow`**. Die Anwendungskonfiguration verwendet `gymflow` als Standardschema:
 
-Verbindliche Konfiguration (`application.properties`, Eigenschaftsnamen für Quarkus 3.35.4):
+Verbindliche Konfiguration (`application.properties`, Eigenschaftsnamen für Quarkus 4.0.1):
 
 ```properties
 quarkus.datasource.db-kind=postgresql
@@ -305,7 +305,7 @@ quarkus.http.cors.origins=*
 
 `quarkus.hibernate-orm.database.default-schema` legt `gymflow` als Standardschema für Hibernate fest; `create-schemas=true` legt es bei Bedarf an. In `import.sql` werden Tabellen und Sequenzen trotzdem ausdrücklich schema-qualifiziert angesprochen, z. B. `gymflow.course_session` und `pg_get_serial_sequence('gymflow.contract', 'id')`. So hängt das Seed-Skript nicht vom JDBC-`search_path` ab.
 
-**Seed-Daten (`import.sql`):** Die Seed-Daten stehen ausschließlich in `backend/src/main/resources/import.sql`; eine `data.sql` gibt es nicht. In Quarkus 3.35.4 hat `quarkus.hibernate-orm.sql-load-script` den Standardwert „`import.sql` in dev and test modes; `no-file` otherwise“. Die Datei wird also in den Profilen `dev` und `test` ohne weitere Einstellung geladen, in `prod` nicht. Hibernate führt sie als Teil der Schema-Erzeugung aus, also nur wenn es die Tabellen anlegt. Wegen `drop-and-create` geschieht das bei jedem Start auf frisch angelegten, leeren Tabellen; dadurch können keine doppelten Seed-Daten entstehen. Wird die Strategie später geändert (z. B. `update` oder `none`), läuft `import.sql` nicht mehr. Anweisungen dürfen über mehrere Zeilen gehen und enden mit `;`.
+**Seed-Daten (`import.sql`):** Die Seed-Daten stehen ausschließlich in `backend/src/main/resources/import.sql`; eine `data.sql` gibt es nicht. In Quarkus 4.0.1 hat `quarkus.hibernate-orm.sql-load-script` den Standardwert „`import.sql` in dev and test modes; `no-file` otherwise“. Die Datei wird also in den Profilen `dev` und `test` ohne weitere Einstellung geladen, in `prod` nicht. Hibernate führt sie als Teil der Schema-Erzeugung aus, also nur wenn es die Tabellen anlegt. Wegen `drop-and-create` geschieht das bei jedem Start auf frisch angelegten, leeren Tabellen; dadurch können keine doppelten Seed-Daten entstehen. Wird die Strategie später geändert (z. B. `update` oder `none`), läuft `import.sql` nicht mehr. Anweisungen dürfen über mehrere Zeilen gehen und enden mit `;`.
 
 ### Backend
 
