@@ -1,0 +1,107 @@
+<h1>Kurstermin planen</h1>
+
+@if (created(); as session) {
+  <p class="success">
+    Termin „{{ session.courseName }}“ am {{ session.startTime.replace('T', ' ') }} im Raum {{ session.roomName }}
+    wurde angelegt. <a routerLink="/kursplan">Zum Kursplan</a>
+  </p>
+}
+
+<form [formRoot]="sessionForm" class="session-form">
+  <label>
+    Kurs *
+    <select [formField]="sessionForm.courseId">
+      <option value="">Bitte wählen …</option>
+      @for (course of courseList(); track course.id) {
+        <option [value]="course.id">{{ course.name }} ({{ course.durationMinutes }} min)</option>
+      }
+    </select>
+  </label>
+  @if (sessionForm.courseId().touched()) {
+    @for (error of sessionForm.courseId().errors(); track error.kind) {
+      <small class="field-error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Trainer *
+    <select [formField]="sessionForm.trainerId">
+      <option value="">Bitte wählen …</option>
+      @for (trainer of trainerList(); track trainer.id) {
+        <option [value]="trainer.id">
+          {{ trainer.firstName }} {{ trainer.lastName }}
+          @if (trainer.specialization) {
+            ({{ trainer.specialization }})
+          }
+        </option>
+      }
+    </select>
+  </label>
+  @if (sessionForm.trainerId().touched()) {
+    @for (error of sessionForm.trainerId().errors(); track error.kind) {
+      <small class="field-error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Beginn *
+    <input type="datetime-local" [formField]="sessionForm.start" />
+  </label>
+  @if (sessionForm.start().touched()) {
+    @for (error of sessionForm.start().errors(); track error.kind) {
+      <small class="field-error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Ende *
+    <input type="datetime-local" [formField]="sessionForm.end" />
+  </label>
+  @if (selectedCourse() && model().start) {
+    <button type="button" class="link" (click)="suggestEnd()">
+      Ende aus Kursdauer übernehmen ({{ selectedCourse()?.durationMinutes }} min)
+    </button>
+  }
+  @if (sessionForm.end().touched()) {
+    @for (error of sessionForm.end().errors(); track error.kind) {
+      <small class="field-error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Maximale Teilnehmerzahl *
+    <input type="number" [formField]="sessionForm.maxParticipants" />
+  </label>
+  @if (sessionForm.maxParticipants().touched()) {
+    @for (error of sessionForm.maxParticipants().errors(); track error.kind) {
+      <small class="field-error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Raum *
+    <select [formField]="sessionForm.roomId">
+      <option value="">
+        @if (period() === null) {
+          Zuerst Beginn und Ende wählen
+        } @else if (rooms.isLoading()) {
+          Freie Räume werden geladen …
+        } @else if (roomList().length === 0) {
+          Kein freier Raum mit genug Plätzen
+        } @else {
+          Bitte wählen …
+        }
+      </option>
+      @for (room of roomList(); track room.id) {
+        <option [value]="room.id">{{ room.name }} ({{ room.capacity }} Plätze)</option>
+      }
+    </select>
+  </label>
+  @if (sessionForm.roomId().touched()) {
+    @for (error of sessionForm.roomId().errors(); track error.kind) {
+      <small class="field-error">{{ error.message }}</small>
+    }
+  }
+
+  <button type="submit" [disabled]="sessionForm().submitting()">Termin anlegen</button>
+</form>
