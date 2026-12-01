@@ -3,6 +3,7 @@ package at.htl.workloads.member;
 import at.htl.model.member.Trainer;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -26,6 +27,10 @@ public class TrainerRepository {
 
     public Optional<Trainer> findById(Long id) {
         return Optional.ofNullable(em.find(Trainer.class, id));
+    }
+
+    public Optional<Trainer> findByIdForUpdate(Long id) {
+        return Optional.ofNullable(em.find(Trainer.class, id, LockModeType.PESSIMISTIC_WRITE));
     }
 
     public void persist(Trainer trainer) {
