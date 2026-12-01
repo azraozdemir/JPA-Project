@@ -1,0 +1,80 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.day {
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+.session {
+  display: grid;
+  grid-template-columns: 7rem 1fr 9rem 12rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+
+  &.full {
+    background: #f6f6f6;
+    color: #777;
+  }
+
+  &.booked {
+    border-color: #1f6a35;
+  }
+}
+
+.info {
+  display: grid;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.full-badge {
+  background: #fdecec;
+  color: #8a1f1f;
+}
+
+.booked-badge {
+  background: #e6f4ea;
+  color: #1f6a35;
+}
+
+.empty {
+  color: #777;
+  margin: 0;
+}
