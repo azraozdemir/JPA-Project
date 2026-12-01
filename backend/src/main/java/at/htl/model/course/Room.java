@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 
 /**
  * Raum im Studio mit Kapazität. Tabelle {@code gymflow.room} (Naming Strategy, kein {@code @Table}).
- * Wird in #7 um die Beziehung zu {@code CourseSession} erweitert.
+ * Kurstermine verweisen über {@code CourseSession.room} auf den Raum (n:1, unidirektional).
  */
 @Entity
 public class Room {
