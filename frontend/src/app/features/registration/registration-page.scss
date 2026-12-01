@@ -1,0 +1,61 @@
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  list-style: none;
+  color: #777;
+
+  .active {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .done {
+    color: #1f6a35;
+  }
+}
+
+.reg-form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 420px;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field-error {
+  color: #8a1f1f;
+}
+
+.hint {
+  color: #555;
+}
+
+.success {
+  color: #1f6a35;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}

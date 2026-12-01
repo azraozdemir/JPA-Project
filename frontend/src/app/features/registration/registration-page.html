@@ -1,0 +1,160 @@
+<h1>Registrierung</h1>
+
+@if (registered(); as result) {
+  <section class="confirmation">
+    <h2>Registrierung erfolgreich</h2>
+    <p class="success">
+      Willkommen, {{ result.member.firstName }} {{ result.member.lastName }}! Deine Mitgliedsnummer ist
+      <strong>{{ result.member.memberNumber }}</strong>.
+    </p>
+    <dl>
+      <dt>E-Mail</dt>
+      <dd>{{ result.member.email }}</dd>
+      @if (result.contract.currentPlan; as plan) {
+        <dt>Tarif</dt>
+        <dd>{{ plan.name }} ({{ plan.monthlyPrice | currency: 'EUR' }} / Monat)</dd>
+      }
+      <dt>Vertragsbeginn</dt>
+      <dd>{{ result.contract.startDate }}</dd>
+      @for (payment of result.contract.payments; track payment.id) {
+        <dt>Erste Zahlung</dt>
+        <dd>{{ payment.amount | currency: 'EUR' }} für {{ payment.billingMonth }}</dd>
+      }
+    </dl>
+    <button type="button" (click)="restart()">Weiteres Mitglied registrieren</button>
+  </section>
+} @else {
+  <ol class="steps">
+    @for (label of steps; track label; let i = $index) {
+      <li [class.active]="step() === i + 1" [class.done]="step() > i + 1">{{ i + 1 }}. {{ label }}</li>
+    }
+  </ol>
+
+  <form [formRoot]="regForm" class="reg-form">
+    @switch (step()) {
+      @case (1) {
+        <h2>Persönliche Daten</h2>
+        <label>
+          Vorname *
+          <input type="text" [formField]="regForm.firstName" autocomplete="given-name" />
+        </label>
+        @if (regForm.firstName().touched()) {
+          @for (error of regForm.firstName().errors(); track error.kind) {
+            <small class="field-error">{{ error.message }}</small>
+          }
+        }
+
+        <label>
+          Nachname *
+          <input type="text" [formField]="regForm.lastName" autocomplete="family-name" />
+        </label>
+        @if (regForm.lastName().touched()) {
+          @for (error of regForm.lastName().errors(); track error.kind) {
+            <small class="field-error">{{ error.message }}</small>
+          }
+        }
+
+        <label>
+          E-Mail *
+          <input type="email" [formField]="regForm.email" autocomplete="email" />
+        </label>
+        @if (regForm.email().touched()) {
+          @for (error of regForm.email().errors(); track error.kind) {
+            <small class="field-error">{{ error.message }}</small>
+          }
+        }
+
+        <label>
+          Geburtsdatum
+          <input type="date" [formField]="regForm.birthDate" />
+        </label>
+      }
+
+      @case (2) {
+        <h2>Tarif auswählen</h2>
+        @if (plans.isLoading()) {
+          <p>Tarife werden geladen …</p>
+        } @else if (plans.error()) {
+          <p>Die Tarife konnten nicht geladen werden.</p>
+        } @else {
+          <label>
+            Tarif *
+            <select [formField]="regForm.planId">
+              <option value="">Bitte wählen …</option>
+              @for (plan of planList(); track plan.id) {
+                <option [value]="plan.id">{{ plan.name }} – {{ plan.monthlyPrice | currency: 'EUR' }} / Monat</option>
+              }
+            </select>
+          </label>
+          @if (regForm.planId().touched()) {
+            @for (error of regForm.planId().errors(); track error.kind) {
+              <small class="field-error">{{ error.message }}</small>
+            }
+          }
+          @if (selectedPlan()?.description; as description) {
+            <p class="hint">{{ description }}</p>
+          }
+        }
+      }
+
+      @case (3) {
+        <h2>Erste Zahlung</h2>
+        <p class="hint">
+          Die Zahlung gilt für den ersten Abrechnungsmonat ({{ billingMonth }}).
+          @if (selectedPlan(); as plan) {
+            Monatsbeitrag: {{ plan.monthlyPrice | currency: 'EUR' }} – eine Teilzahlung ist möglich.
+          }
+        </p>
+        <label>
+          Betrag (€) *
+          <input type="number" step="0.01" [formField]="regForm.amount" />
+        </label>
+        @if (regForm.amount().touched()) {
+          @for (error of regForm.amount().errors(); track error.kind) {
+            <small class="field-error">{{ error.message }}</small>
+          }
+        }
+
+        <label>
+          Zahlungsart *
+          <select [formField]="regForm.method">
+            @for (method of methods; track method.value) {
+              <option [value]="method.value">{{ method.label }}</option>
+            }
+          </select>
+        </label>
+      }
+
+      @case (4) {
+        <h2>Bestätigung</h2>
+        <dl>
+          <dt>Name</dt>
+          <dd>{{ model().firstName }} {{ model().lastName }}</dd>
+          <dt>E-Mail</dt>
+          <dd>{{ model().email }}</dd>
+          @if (model().birthDate) {
+            <dt>Geburtsdatum</dt>
+            <dd>{{ model().birthDate }}</dd>
+          }
+          @if (selectedPlan(); as plan) {
+            <dt>Tarif</dt>
+            <dd>{{ plan.name }} ({{ plan.monthlyPrice | currency: 'EUR' }} / Monat)</dd>
+          }
+          <dt>Erste Zahlung</dt>
+          <dd>{{ model().amount | currency: 'EUR' }} ({{ methodLabel(model().method) }}) für {{ billingMonth }}</dd>
+        </dl>
+      }
+    }
+
+    <div class="actions">
+      @if (step() > 1) {
+        <button type="button" (click)="back()">Zurück</button>
+      }
+      @if (step() < 4) {
+        <button type="button" (click)="next()">Weiter</button>
+      } @else {
+        <button type="submit" [disabled]="regForm().submitting()">Jetzt registrieren</button>
+      }
+    </div>
+  </form>
+}
