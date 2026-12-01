@@ -79,10 +79,10 @@ erDiagram
 | **Komplexe Queries** | mindestens drei, z. B.: |
 | | – Kursauslastung mit `GROUP BY` / `HAVING` |
 | | – Mitglieder ohne Zahlung im aktuellen Monat mit `LEFT JOIN` |
-| | – Umsatz pro Tarif mit Aggregatfunktionen (Criteria API oder Named Query) |
+| | – Umsatz pro Tarif mit Aggregatfunktionen (JPQL) |
 | **Update-Use-Case** | Tarifwechsel oder Kündigung: Der `Contract` wird geladen und geändert, Hibernate schreibt die Änderung per Dirty Checking |
 
-Für die Präsentation sammeln wir außerdem, welche Query-Arten wir einsetzen (Typed Query, Named Query, Criteria API) und auf welche JPA-Probleme wir gestoßen sind, etwa `LazyInitializationException`, N+1-Abfragen oder Endlosschleifen bei der JSON-Serialisierung bidirektionaler Beziehungen.
+Für die Präsentation sammeln wir außerdem, wie wir JPQL in typsicheren `TypedQuery`-Abfragen einsetzen und auf welche JPA-Probleme wir gestoßen sind, etwa `LazyInitializationException`, N+1-Abfragen oder Endlosschleifen bei der JSON-Serialisierung bidirektionaler Beziehungen.
 
 ---
 
@@ -116,15 +116,15 @@ JPA-Project/
 
 | Ressource | Endpoints |
 |---|---|
-| Mitglieder | `GET/POST /members`, `GET/PUT/DELETE /members/{id}` |
-| Trainer | `GET/POST /trainers`, `GET/PUT/DELETE /trainers/{id}` |
-| Tarife | `GET/POST /plans`, `PUT/DELETE /plans/{id}` |
-| Verträge | `POST /contracts`, `GET /contracts/{id}`, `PUT /contracts/{id}/plan`, `PUT /contracts/{id}/cancel` |
-| Zahlungen | `GET/POST /contracts/{id}/payments` |
-| Kurse & Termine | `GET/POST /courses`, `GET/POST /sessions`, `GET /sessions?from=&to=` |
-| Räume | `GET /rooms`, `GET /rooms/available?start=&end=` |
-| Anmeldungen | `POST /sessions/{id}/enrollments`, `DELETE /sessions/{id}/enrollments/{memberId}` |
-| Statistiken | `GET /stats/course-utilization`, `GET /stats/revenue-per-plan`, `GET /stats/open-payments` |
+| Mitglieder | `GET/POST /api/members`, `GET/PUT/DELETE /api/members/{id}` |
+| Trainer | `GET/POST /api/trainers`, `GET/PUT/DELETE /api/trainers/{id}` |
+| Tarife | `GET/POST /api/plans`, `PUT/DELETE /api/plans/{id}` |
+| Verträge | `POST /api/contracts`, `GET /api/contracts/{id}`, `PUT /api/contracts/{id}/plan`, `PUT /api/contracts/{id}/cancel` |
+| Zahlungen | `GET/POST /api/contracts/{id}/payments` |
+| Kurse & Termine | `GET/POST /api/courses`, `GET/POST /api/sessions`, `GET /api/sessions?from=&to=` |
+| Räume | `GET /api/rooms`, `GET /api/rooms/available?start=&end=` |
+| Anmeldungen | `POST /api/sessions/{id}/enrollments`, `DELETE /api/sessions/{id}/enrollments/{memberId}` |
+| Statistiken | `GET /api/stats/course-utilization`, `GET /api/stats/revenue-per-plan`, `GET /api/stats/open-payments` |
 
 Wenn das Backend läuft, ist die API-Dokumentation unter `http://localhost:8080/q/swagger-ui` erreichbar.
 
@@ -154,11 +154,19 @@ Der Angular-Client deckt **Use Cases** ab, nicht nur CRUD:
 
 ### Voraussetzungen
 
-- Java 21 (oder die Version aus der `pom.xml`)
-- Docker (für Quarkus Dev Services oder eine eigene PostgreSQL-Instanz)
+- Java 25 (oder die Version aus der `pom.xml`)
+- Docker für die lokale PostgreSQL-Instanz
 - Node.js und npm (für das Frontend)
 
-### Backend
+PostgreSQL lässt sich lokal mit diesem Docker-Befehl starten:
+
+```bash
+docker run -d --name postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:18
+```
+
+### Backend (Zielzustand – Ordner `backend/` existiert noch nicht)
+
+Die folgenden Befehle funktionieren, sobald das Backend angelegt wurde:
 
 ```bash
 cd backend
@@ -169,7 +177,9 @@ cd backend
 - Dev UI: `http://localhost:8080/q/dev`
 - Beim Start werden Testdaten aus `import.sql` geladen.
 
-### Frontend
+### Frontend (Zielzustand – Ordner `frontend/` existiert noch nicht)
+
+Die folgenden Befehle funktionieren, sobald der Angular-Client angelegt wurde:
 
 ```bash
 cd frontend
@@ -181,7 +191,9 @@ Das Frontend läuft dann unter `http://localhost:4200`.
 
 ---
 
-## Tests
+## Tests *(Zielzustand – Backend-Ordner noch nicht vorhanden)*
+
+Sobald das Backend angelegt wurde, laufen die Tests so:
 
 ```bash
 cd backend
