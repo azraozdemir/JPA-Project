@@ -1,0 +1,62 @@
+section {
+  margin-bottom: 2rem;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field-error {
+  color: #8a1f1f;
+}
+
+.hint {
+  color: #555;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 480px;
+}
+
+th,
+td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.num {
+  text-align: right;
+}
+
+tfoot td {
+  font-weight: 600;
+  border-bottom: none;
+}
+
+tr.overdue {
+  background: #fdecec;
+}
+
+.badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #fff4d6;
+  color: #7a5b00;
+}
+
+.badge-overdue {
+  background: #8a1f1f;
+  color: #fff;
+}
