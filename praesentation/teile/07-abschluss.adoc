@@ -1,0 +1,10 @@
+== Fazit
+
+[%step]
+* Alle geforderten JPA-Features im Einsatz: **Vererbung**, **Master/Detail**, **Composite Key**, **komplexe JPQL-Abfragen**, **Update-Use-Case**
+* Abfragen ausschließlich als **JPQL mit `TypedQuery`**, keine Criteria API, keine Named Queries, kein Panache
+* Historische Daten bleiben erhalten: **Deaktivieren und Stornieren** statt Löschen
+* Getestet mit Unit-, Integrations- und Persistenztests
+
+[.centered]
+**Vielen Dank! Fragen?**

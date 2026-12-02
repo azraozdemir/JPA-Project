@@ -1,0 +1,18 @@
+== Was ist GymFlow?
+
+Webanwendung zur Verwaltung eines Fitnessstudios
+
+[%step]
+* Mitglieder schließen **Verträge** zu einem **Tarif** ab und zahlen Beiträge
+* Mitglieder buchen **Kurstermine**, die Trainer in den **Räumen** leiten
+* **Statistiken**: Kursauslastung, offene Forderungen, Umsatz pro Tarif
+
+[.small.muted]
+Quarkus · Hibernate ORM (JPA) · PostgreSQL · Angular
+
+[.demo]
+== Live-Demo
+
+== Datenmodell
+
+image::erd.svg[Datenmodell,width=1140]

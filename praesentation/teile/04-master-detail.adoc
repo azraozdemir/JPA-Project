@@ -1,0 +1,85 @@
+== Master/Detail: `Contract` → `Payment`
+
+....
+Contract (Master)  1 ───────► n  Payment (Detail)
+....
+
+[source,java]
+----
+// Contract
+@OneToMany(mappedBy = "contract", cascade = CascadeType.PERSIST)
+private List<Payment> payments = new ArrayList<>();
+
+// Payment
+@ManyToOne(fetch = FetchType.LAZY, optional = false)
+private Contract contract;
+----
+
+[%step]
+* `mappedBy`: Der Fremdschlüssel liegt bei `Payment`
+* `cascade = PERSIST`: Neue Zahlungen werden mit dem Vertrag gespeichert
+
+== `addPayment()`, kein `REMOVE`
+
+[source,java]
+----
+public void addPayment(Payment payment) {
+    PlanPeriod period = findPlanPeriod(payment.getBillingMonth());
+    payment.setContract(this);          // Zahlung → Vertrag
+    payment.setPlan(period.getPlan());  // Tarif des Abrechnungsmonats
+    payments.add(payment);              // Vertrag → Zahlung
+}
+----
+
+[%step]
+* Setzt **beide Seiten** der Beziehung
+* Bewusst **kein** `orphanRemoval` und kein `CascadeType.REMOVE`
+* Zahlungen sind historische Daten: sie werden **storniert** (`CANCELLED`), nie gelöscht
+
+== Update-Use-Case: Tarifwechsel ohne `merge()`
+
+[source,java]
+----
+@Transactional
+public ContractDto changePlan(Long id, ChangePlanDto dto) {
+    Contract contract = contractRepository.findByIdWithDetails(id);   // managed
+    ...
+    contract.changePlan(plan, YearMonth.now().plusMonths(1));          // nur ändern
+}                                                                      // kein merge, kein persist
+----
+
+Hibernate erzeugt **von selbst** (Dirty Checking):
+
+[source,sql]
+----
+update gymflow.contract set ..., plan_id=?, ... where id=?
+delete from gymflow.contract_plan_period where contract_id=?
+insert into gymflow.contract_plan_period (contract_id, plan_id, valid_from, valid_to) values (?, ?, ?, ?)
+----
+
+== Tarifzeiträume und unveränderliche Tarife
+
+[source,java]
+----
+@ElementCollection
+@CollectionTable(name = "contract_plan_period")
+private List<PlanPeriod> planPeriods = new ArrayList<>();   // Tarif, validFrom, validTo
+----
+
+[%step]
+* Ein Tarifwechsel gilt **ab dem nächsten Monat**, der laufende Monat bleibt unverändert
+* Verwendete Tarife sind **unveränderlich**: Preisänderung = **neuer Tarif**
+* Beim Löschen wird ein verwendeter Tarif **deaktiviert** (`active = false`)
+
+== Problem: Welcher Tarif gehört zur Zahlung?
+
+[.problem]
+--
+**Problem:** Mai: Basic (30 €), ab Juni Premium (50 €). Die **Mai-Rate** wird erst im **Juni** bezahlt.
+Bekäme die Zahlung den Tarif zum **Zahlungsdatum**, wäre es Premium und die Statistik falsch.
+--
+
+[.solution]
+--
+**Lösung:** Jede Zahlung speichert den **Tarif ihres Abrechnungsmonats** (`Payment.plan`, gesetzt in `addPayment()`). Die Mai-Rate zählt zu **Basic**, auch nach dem Wechsel.
+--

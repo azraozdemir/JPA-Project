@@ -1,0 +1,102 @@
+== `JOIN` oder `LEFT JOIN`?
+
+Welche Verträge haben die Forderung des Monats **noch nicht beglichen**?
+
+[cols="2,2,2", options="header"]
+|===
+| Vertrag | Zahlung im Monat | mit `JOIN`
+
+| Anna | **keine** | **fehlt** ✗
+| Ben | 20 € von 50 € | dabei
+|===
+
+[%step]
+* **`JOIN`**: nur Verträge mit **mindestens einer Zahlung**
+* **`LEFT JOIN`**: **alle** Verträge, ohne Zahlung ist die Zahlungsseite `NULL`
+
+== Offene Forderungen
+
+[source,java]
+----
+SELECT new OpenPaymentDto(m.id, CONCAT(m.firstName, ' ', m.lastName), c.id, pl.id, pl.name,
+                          pl.monthlyPrice, COALESCE(SUM(p.amount), 0))
+FROM Contract c JOIN c.member m JOIN c.planPeriods pp JOIN pp.plan pl
+     LEFT JOIN Payment p ON p.contract = c
+          AND p.billingMonth = :paymentMonth AND p.status = :booked
+WHERE pp.validFrom <= :month AND (pp.validTo IS NULL OR pp.validTo >= :month)
+GROUP BY c.id, m.id, m.firstName, m.lastName, pl.id, pl.name, pl.monthlyPrice
+HAVING COALESCE(SUM(p.amount), 0) < pl.monthlyPrice
+----
+
+[%step]
+* **Geschuldet** = Monatsbeitrag des Tarifs laut **Tarifzeitraum** im Abrechnungsmonat
+* **Teilzahlungen** werden addiert, **stornierte** Zahlungen zählen nicht
+* Status: **`OFFEN`** im laufenden Monat, **`ÜBERFÄLLIG`**, wenn der Monat vorbei ist
+
+[.small.muted]
+Gekürzt dargestellt (ohne die Bedingungen für Vertragsbeginn und -ende).
+
+== Bedingungen im `ON`, nicht im `WHERE`
+
+[cols="1,1", options="header"]
+|===
+| Im `ON` (richtig) | Im `WHERE` (falsch)
+
+a|
+[source,sql]
+----
+left join payment p
+  on p.contract_id = c.id
+ and p.billing_month = ?
+ and p.status = 'BOOKED'
+----
+a|
+[source,sql]
+----
+left join payment p
+  on p.contract_id = c.id
+where p.billing_month = ?
+  and p.status = 'BOOKED'
+----
+
+| Verträge **ohne** Zahlung bleiben
+| `NULL`-Zeilen werden entfernt: der `LEFT JOIN` wird zum `JOIN`
+|===
+
+[%step]
+* `SUM` ohne Zahlung ist `NULL`: **`COALESCE(..., 0)`** macht daraus 0
+* **`HAVING`** filtert nach der Summe: nur Verträge mit weniger bezahlt als geschuldet
+
+== Umsatz pro Tarif
+
+[source]
+----
+SELECT new RevenuePerPlanDto(pl.name, COUNT(DISTINCT p.contract.id), SUM(p.amount))
+FROM Payment p JOIN p.plan pl
+WHERE p.status = :status
+  [ AND p.paymentDate >= :from ]      // nur wenn angegeben
+  [ AND p.paymentDate <= :to ]        // nur wenn angegeben
+GROUP BY pl.id, pl.name
+----
+
+[%step]
+* Nur **`BOOKED`**: Stornierte Zahlungen verändern den Umsatz nicht
+* **Zeitraum** über das **Zahlungsdatum**, der **Tarif** über den **Abrechnungsmonat** (`Payment.plan`)
+* Mai-Rate im Juni bezahlt: Sie zählt im Juni-Umsatz zu **Basic**, nicht zu Premium
+
+== Problem: Ein Vertrag, mehrere Tarifzeiträume
+
+[.problem]
+--
+**Problem:** Nach einem Tarifwechsel hat ein Vertrag **mehrere Tarifzeiträume**. Beim Join entsteht pro Zeitraum eine Zeile: der Vertrag erschiene **mehrfach**, mit dem **falschen** Monatsbeitrag.
+--
+
+[.solution]
+--
+**Lösung:** Nur den Tarifzeitraum nehmen, der im **Abrechnungsmonat** gilt:
+
+[source,sql]
+----
+WHERE pp.validFrom <= :month AND (pp.validTo IS NULL OR pp.validTo >= :month)
+----
+--

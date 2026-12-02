@@ -1,0 +1,77 @@
+== Vererbung: Person → Member / Trainer
+
+....
+            Person  (abstract)
+   id · firstName · lastName · email · birthDate · active
+        ▲                                   ▲
+     Member                              Trainer
+ memberNumber · joinDate              specialization
+....
+
+[%step]
+* Strategie **`JOINED`**: Tabelle `person` mit den gemeinsamen Spalten, dazu `member` und `trainer`
+* **Eine** Unique-Constraint auf `person.email` gilt für Mitglieder **und** Trainer
+* Pflichtfelder der Unterklassen bleiben `NOT NULL`
+
+[.small.muted]
+`TABLE_PER_CLASS` scheidet aus: keine gemeinsame Constraint über zwei Tabellen, keine `IDENTITY`-IDs.
+
+== Umsetzung in Java
+
+[source,java]
+----
+@Entity
+@Inheritance(strategy = InheritanceType.JOINED)
+public abstract class Person {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true) private String email;
+    @Column(nullable = false) private boolean active = true;
+    // firstName, lastName, birthDate
+}
+
+@Entity
+public class Member extends Person {
+    @Column(nullable = false, unique = true) private String memberNumber;
+    @Column(nullable = false) private LocalDate joinDate;
+}
+
+@Entity
+public class Trainer extends Person {
+    private String specialization;
+}
+----
+
+== JPQL über die Oberklasse
+
+[source,java]
+----
+List<Person> persons = em.createQuery(
+        "SELECT p FROM Person p WHERE p.email IN :emails ORDER BY p.email",
+        Person.class)
+    .setParameter("emails", List.of("mia@test.at", "theo@test.at"))
+    .getResultList();
+
+persons.get(0)   // → Member  (memberNumber, joinDate)
+persons.get(1)   // → Trainer (specialization)
+----
+
+[%step]
+* `TypedQuery<Person>` liefert Mitglieder **und** Trainer, jeweils mit dem richtigen Untertyp
+* Hibernate verbindet dafür `person` per `LEFT JOIN` mit `member` und `trainer`
+
+== Problem: Eine E-Mail für Mitglied *und* Trainer
+
+[.problem]
+--
+**Problem:** Dieselbe E-Mail darf nicht zweimal vorkommen, auch nicht einmal als Mitglied und einmal als Trainer.
+--
+
+[.solution]
+--
+**Lösung:** `JOINED` mit **einer** Unique-Constraint in `person`, zusätzlich zweistufig:
+
+. **Service:** `PersonRepository.findByEmail` sucht über `Person` → **409**
+. **Datenbank:** `person_email_key` fängt auch gleichzeitige Anfragen ab
+--

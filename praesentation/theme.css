@@ -1,0 +1,123 @@
+:root {
+  --gf-blue: #1f3b57;
+  --gf-accent: #f5a623;
+  --gf-muted: #5b6b7b;
+}
+
+.reveal {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 30px;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  color: var(--gf-blue);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reveal h2 {
+  font-size: 1.6em;
+  border-bottom: 4px solid var(--gf-accent);
+  display: inline-block;
+  padding-bottom: 0.1em;
+  margin-bottom: 0.6em;
+}
+
+.reveal section {
+  text-align: left;
+}
+
+.reveal .slides section.title,
+.reveal .slides section.title h1 {
+  text-align: center;
+}
+
+.reveal .slides section.title h1 {
+  color: #fff;
+}
+
+.reveal ul, .reveal ol {
+  display: block;
+  margin-left: 1em;
+}
+
+.reveal li {
+  margin-bottom: 0.35em;
+}
+
+.reveal pre {
+  width: 100%;
+  font-size: 0.55em;
+  box-shadow: none;
+}
+
+.reveal pre code {
+  max-height: 520px;
+}
+
+.reveal table {
+  font-size: 0.68em;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+.reveal table th {
+  background: var(--gf-blue);
+  color: #fff;
+  padding: 0.4em 0.7em;
+}
+
+.reveal table td {
+  padding: 0.4em 0.7em;
+  border-bottom: 1px solid #d5dbe1;
+}
+
+.reveal .admonitionblock td.content {
+  font-size: 0.9em;
+}
+
+.reveal .problem {
+  border-left: 8px solid #c0392b;
+  padding: 0.2em 0.8em;
+  background: #fdecea;
+  margin-bottom: 0.6em;
+}
+
+.reveal .solution {
+  border-left: 8px solid #2e8b57;
+  padding: 0.2em 0.8em;
+  background: #eaf6ef;
+}
+
+.reveal .muted {
+  color: var(--gf-muted);
+}
+
+.reveal .todo {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.reveal .small {
+  font-size: 0.75em;
+}
+
+.reveal section.demo,
+.reveal section.demo h2 {
+  text-align: center;
+}
+
+.reveal section.demo h2 {
+  font-size: 2.6em;
+  border-bottom: none;
+}
+
+.reveal .imageblock {
+  text-align: center;
+}
+
+.reveal .imageblock img {
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}

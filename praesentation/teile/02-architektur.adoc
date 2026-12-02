@@ -1,0 +1,90 @@
+== Schichten und Packages
+
+....
+Angular ──► Resource ──► Service ──► Repository ──► EntityManager ──► PostgreSQL
+            (REST, DTOs)  (Regeln,     (JPQL)
+                          @Transactional)
+....
+
+....
+at.htl
+├── api         REST-Konfiguration (/api)
+├── error       einheitliche Fehlerbehandlung (400 / 404 / 409)
+├── model       Entities pro Workload
+├── workloads   Resource, Service, Repository, DTOs pro Workload
+└── util        Hilfsklassen (z. B. YearMonthConverter)
+....
+
+== Repository Pattern mit `EntityManager`
+
+[source,java]
+----
+@ApplicationScoped
+public class RoomRepository {
+
+    private final EntityManager em;
+
+    public RoomRepository(EntityManager em) {
+        this.em = em;
+    }
+
+    public List<Room> findAll() {
+        return em.createQuery("SELECT r FROM Room r ORDER BY r.name", Room.class)
+                .getResultList();
+    }
+}
+----
+
+[%step]
+* Eigene Repository-Klassen, **kein Panache**
+* Abfragen in **JPQL als `TypedQuery`**, keine Criteria API, keine Named Queries
+
+== LAZY, EAGER und `JOIN FETCH`
+
+[source,java]
+----
+SELECT c FROM Contract c
+JOIN FETCH c.member JOIN FETCH c.plan
+LEFT JOIN FETCH c.planPeriods
+WHERE c.id = :id
+----
+
+[%step]
+* `@ManyToOne` ist standardmäßig **EAGER**, wir setzen überall ausdrücklich **`LAZY`**
+* Risiko: **N+1**, pro Termin eine Abfrage für Kurs, Trainer und Raum
+* Gegenmittel: **`JOIN FETCH`** bzw. DTO-Abfragen mit Joins, **gemessen**: Terminliste = **1** SQL-Statement
+
+== Subquery: Freie Räume
+
+[source,java]
+----
+SELECT r FROM Room r
+WHERE r.capacity >= :minCapacity
+  AND NOT EXISTS (
+      SELECT 1 FROM CourseSession s
+      WHERE s.room = r AND s.startTime < :end AND s.endTime > :start)
+----
+
+[%step]
+* Ein Raum ist **belegt**, wenn ein Termin mit `startTime < end` **und** `endTime > start` existiert
+* Aufeinanderfolgende Termine (Ende = Start) überschneiden sich **nicht**
+
+== Problem: Zwei Anfragen buchen denselben Raum
+
+[.problem]
+--
+**Problem:** Beim Anlegen eines Termins prüfen wir „Raum und Trainer frei?“ und speichern danach.
+Zwei **gleichzeitige** Anfragen sehen beide „frei“ und belegen den Raum **doppelt**.
+--
+
+[.solution]
+--
+**Lösung:** Raum und Trainer vor der Prüfung **sperren**:
+
+[source,java]
+----
+em.find(Room.class, roomId, LockModeType.PESSIMISTIC_WRITE);
+----
+
+Die zweite Anfrage wartet, sieht den neuen Termin und bekommt **409**.
+--

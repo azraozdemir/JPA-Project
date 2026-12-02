@@ -1,0 +1,33 @@
+= GymFlow: JPA im Einsatz
+Azra · David · Lena · Sulejman · Hamlet
+:lang: de
+:imagesdir: images
+:source-highlighter: highlight.js
+:highlightjs-theme: https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css
+:revealjsdir: https://cdn.jsdelivr.net/npm/reveal.js@4.5.0
+:revealjs_theme: white
+:revealjs_transition: slide
+:revealjs_slideNumber: c/t
+:revealjs_hash: true
+:revealjs_controls: true
+:revealjs_width: 1280
+:revealjs_height: 720
+:customcss: theme.css
+:title-slide-background-color: #1f3b57
+
+// Reihenfolge der Teile = Reihenfolge der Präsentation (siehe teile/01-einstieg.adoc).
+// Jede Person bearbeitet nur ihre eigene Datei in teile/.
+
+include::teile/01-einstieg.adoc[]
+
+include::teile/02-architektur.adoc[]
+
+include::teile/03-vererbung.adoc[]
+
+include::teile/04-master-detail.adoc[]
+
+include::teile/05-composite-key.adoc[]
+
+include::teile/06-left-join.adoc[]
+
+include::teile/07-abschluss.adoc[]

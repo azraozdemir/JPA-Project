@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 520" width="1210" height="520" font-family="Helvetica, Arial, sans-serif">
+<rect width="1210" height="520" fill="#ffffff"/>
+<line x1="605.0" y1="158.0" x2="605.0" y2="215.0" stroke="#6b7785" stroke-width="2"/>
+<polygon points="605.0,158.0 596.0,176.0 614.0,176.0" fill="#ffffff" stroke="#6b7785" stroke-width="2"/>
+<line x1="700.0" y1="84.0" x2="760.0" y2="40.0" stroke="#6b7785" stroke-width="2"/>
+<polygon points="700.0,84.0 719.8,80.6 709.2,66.1" fill="#ffffff" stroke="#6b7785" stroke-width="2"/>
+<line x1="105.0" y1="136.0" x2="105.0" y2="215.0" stroke="#6b7785" stroke-width="2"/>
+<text x="94.0" y="161.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="116.0" y="200.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="200.0" y1="93.0" x2="260.0" y2="104.0" stroke="#6b7785" stroke-width="2"/>
+<text x="217.7" y="112.4" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="242.3" y="94.6" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="175.0" y1="136.0" x2="295.0" y2="215.0" stroke="#6b7785" stroke-width="2"/>
+<text x="185.7" y="161.2" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="284.3" y="199.8" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="395.0" y1="215.0" x2="395.0" y2="158.0" stroke="#6b7785" stroke-width="2"/>
+<text x="406.0" y="200.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="384.0" y="183.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="260.0" y1="267.0" x2="200.0" y2="256.0" stroke="#6b7785" stroke-width="2"/>
+<text x="242.3" y="257.6" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="217.7" y="275.4" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="510.0" y1="256.0" x2="450.0" y2="267.0" stroke="#6b7785" stroke-width="2"/>
+<text x="488.3" y="253.8" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="471.7" y="279.2" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="700.0" y1="256.0" x2="760.0" y2="256.0" stroke="#6b7785" stroke-width="2"/>
+<text x="720.0" y="272.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="740.0" y="250.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="1010.0" y1="267.0" x2="950.0" y2="256.0" stroke="#6b7785" stroke-width="2"/>
+<text x="992.3" y="257.6" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="967.7" y="275.4" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="915.0" y1="70.0" x2="1045.0" y2="215.0" stroke="#6b7785" stroke-width="2"/>
+<text x="920.2" y="97.2" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="1039.8" y="197.8" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="1105.0" y1="114.0" x2="1105.0" y2="215.0" stroke="#6b7785" stroke-width="2"/>
+<text x="1094.0" y="139.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="1116.0" y="200.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<line x1="1105.0" y1="400.0" x2="1105.0" y2="319.0" stroke="#6b7785" stroke-width="2"/>
+<text x="1116.0" y="385.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">1</text>
+<text x="1094.0" y="344.0" font-size="17" font-weight="700" fill="#1f3b57" text-anchor="middle">n</text>
+<rect x="510" y="10" width="190" height="148" rx="6" fill="#ffffff" stroke="#1f3b57" stroke-width="2.5"/>
+<path d="M510,40 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#1f3b57"/>
+<text x="605.0" y="31" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-style="italic">Person (abstract)</text>
+<text x="522" y="57" font-size="14" fill="#222222">id</text>
+<text x="522" y="79" font-size="14" fill="#222222">firstName, lastName</text>
+<text x="522" y="101" font-size="14" fill="#222222">email (eindeutig)</text>
+<text x="522" y="123" font-size="14" fill="#222222">birthDate</text>
+<text x="522" y="145" font-size="14" fill="#222222">active</text>
+<rect x="510" y="215" width="190" height="82" rx="6" fill="#ffffff" stroke="#1f3b57" stroke-width="2.5"/>
+<path d="M510,245 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#1f3b57"/>
+<text x="605.0" y="236" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Member</text>
+<text x="522" y="262" font-size="14" fill="#222222">memberNumber</text>
+<text x="522" y="284" font-size="14" fill="#222222">joinDate</text>
+<rect x="760" y="10" width="190" height="60" rx="6" fill="#ffffff" stroke="#1f3b57" stroke-width="2.5"/>
+<path d="M760,40 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#1f3b57"/>
+<text x="855.0" y="31" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Trainer</text>
+<text x="772" y="57" font-size="14" fill="#222222">specialization</text>
+<rect x="10" y="10" width="190" height="126" rx="6" fill="#ffffff" stroke="#b8651b" stroke-width="2.5"/>
+<path d="M10,40 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#b8651b"/>
+<text x="105.0" y="31" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">MembershipPlan</text>
+<text x="22" y="57" font-size="14" fill="#222222">id</text>
+<text x="22" y="79" font-size="14" fill="#222222">name</text>
+<text x="22" y="101" font-size="14" fill="#222222">monthlyPrice</text>
+<text x="22" y="123" font-size="14" fill="#222222">active</text>
+<rect x="10" y="215" width="190" height="82" rx="6" fill="#ffffff" stroke="#b8651b" stroke-width="2.5"/>
+<path d="M10,245 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#b8651b"/>
+<text x="105.0" y="236" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">PlanPeriod</text>
+<text x="22" y="262" font-size="14" fill="#222222">validFrom</text>
+<text x="22" y="284" font-size="14" fill="#222222">validTo</text>
+<text x="192" y="312" font-size="12" fill="#555555" text-anchor="end">«eingebettet»</text>
+<rect x="260" y="215" width="190" height="104" rx="6" fill="#ffffff" stroke="#b8651b" stroke-width="2.5"/>
+<path d="M260,245 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#b8651b"/>
+<text x="355.0" y="236" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Contract</text>
+<text x="272" y="262" font-size="14" fill="#222222">id</text>
+<text x="272" y="284" font-size="14" fill="#222222">startDate, endDate</text>
+<text x="272" y="306" font-size="14" fill="#222222">status</text>
+<rect x="260" y="10" width="190" height="148" rx="6" fill="#ffffff" stroke="#b8651b" stroke-width="2.5"/>
+<path d="M260,40 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#b8651b"/>
+<text x="355.0" y="31" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Payment</text>
+<text x="272" y="57" font-size="14" fill="#222222">id</text>
+<text x="272" y="79" font-size="14" fill="#222222">amount</text>
+<text x="272" y="101" font-size="14" fill="#222222">paymentDate</text>
+<text x="272" y="123" font-size="14" fill="#222222">billingMonth</text>
+<text x="272" y="145" font-size="14" fill="#222222">status</text>
+<rect x="760" y="215" width="190" height="82" rx="6" fill="#ffffff" stroke="#7b4aa3" stroke-width="2.5"/>
+<path d="M760,245 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#7b4aa3"/>
+<text x="855.0" y="236" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Enrollment</text>
+<text x="772" y="262" font-size="14" fill="#222222">(memberId, sessionId)</text>
+<text x="772" y="284" font-size="14" fill="#222222">enrolledAt</text>
+<rect x="1010" y="215" width="190" height="104" rx="6" fill="#ffffff" stroke="#2e7d5b" stroke-width="2.5"/>
+<path d="M1010,245 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#2e7d5b"/>
+<text x="1105.0" y="236" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">CourseSession</text>
+<text x="1022" y="262" font-size="14" fill="#222222">id</text>
+<text x="1022" y="284" font-size="14" fill="#222222">startTime, endTime</text>
+<text x="1022" y="306" font-size="14" fill="#222222">maxParticipants</text>
+<rect x="1010" y="10" width="190" height="104" rx="6" fill="#ffffff" stroke="#2e7d5b" stroke-width="2.5"/>
+<path d="M1010,40 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#2e7d5b"/>
+<text x="1105.0" y="31" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Course</text>
+<text x="1022" y="57" font-size="14" fill="#222222">id</text>
+<text x="1022" y="79" font-size="14" fill="#222222">name</text>
+<text x="1022" y="101" font-size="14" fill="#222222">durationMinutes</text>
+<rect x="1010" y="400" width="190" height="104" rx="6" fill="#ffffff" stroke="#2e7d5b" stroke-width="2.5"/>
+<path d="M1010,430 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#2e7d5b"/>
+<text x="1105.0" y="421" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Room</text>
+<text x="1022" y="447" font-size="14" fill="#222222">id</text>
+<text x="1022" y="469" font-size="14" fill="#222222">name</text>
+<text x="1022" y="491" font-size="14" fill="#222222">capacity</text>
+<rect x="10" y="492" width="16" height="16" rx="3" fill="#1f3b57"/>
+<text x="32" y="505" font-size="14" fill="#333333">Personen</text>
+<rect x="130" y="492" width="16" height="16" rx="3" fill="#b8651b"/>
+<text x="152" y="505" font-size="14" fill="#333333">Verträge</text>
+<rect x="250" y="492" width="16" height="16" rx="3" fill="#2e7d5b"/>
+<text x="272" y="505" font-size="14" fill="#333333">Kurse</text>
+<rect x="370" y="492" width="16" height="16" rx="3" fill="#7b4aa3"/>
+<text x="392" y="505" font-size="14" fill="#333333">Buchung</text>
+<text x="500" y="505" font-size="14" fill="#333333">△ Vererbung   1 : n Beziehung</text>
+</svg>

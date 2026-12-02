@@ -1,0 +1,72 @@
+== Composite Key: `Enrollment`
+
+[source,java]
+----
+@Entity
+public class Enrollment {
+
+    @EmbeddedId
+    private EnrollmentId id;                 // @Embeddable: (memberId, sessionId)
+
+    @MapsId("memberId")
+    @ManyToOne(fetch = FetchType.LAZY) private Member member;
+
+    @MapsId("sessionId")
+    @ManyToOne(fetch = FetchType.LAZY) private CourseSession session;
+}
+----
+
+[%step]
+* Primärschlüssel `(member_id, session_id)`, beide Spalten sind zugleich **Fremdschlüssel**
+* `@MapsId`: Der Schlüsselteil kommt **aus der Beziehung**, die Spalte wird nicht doppelt gemappt
+* Die Schlüsselklasse braucht `Serializable`, `equals()` und `hashCode()`
+
+== Schutz vor Doppelbuchungen
+
+[cols="1,4", options="header"]
+|===
+| Stufe | Schutz
+
+| 1 | **Service:** `exists(memberId, sessionId)` → **409** mit verständlicher Meldung
+| 2 | **Datenbank:** der **Primärschlüssel** lässt eine zweite Anmeldung nicht zu, auch bei gleichzeitigen Anfragen → **409**
+|===
+
+[%step]
+* Weitere Prüfungen: Mitglied aktiv, **aktiver Vertrag** am Tag des Termins, Termin nicht **ausgebucht**
+* Neue Anmeldungen mit `persist()`, nie mit `merge()` (würde eine bestehende überschreiben)
+
+== Kursauslastung mit `GROUP BY` / `HAVING`
+
+[source,java]
+----
+SELECT new CourseUtilizationDto(
+    s.id, c.name, s.startTime, COUNT(e.member.id), s.maxParticipants)
+FROM CourseSession s
+JOIN s.course c
+LEFT JOIN Enrollment e ON e.session = s
+GROUP BY s.id, c.name, s.startTime, s.maxParticipants
+HAVING COUNT(e.member.id) >= :min
+----
+
+[%step]
+* **`LEFT JOIN`**: Auch Termine **ohne** Anmeldung bleiben erhalten (`min=0`)
+* **`GROUP BY`**: eine Zeile pro Termin, **`HAVING`** filtert **nach** dem Gruppieren
+* **`SELECT new`**: Ergebnis direkt als DTO, der Prozentwert wird mit `BigDecimal` berechnet (1 von 3 = 33.3)
+
+== Problem: `COUNT(e)` zählt 1 statt 0
+
+[.problem]
+--
+**Problem:** `COUNT(e)` auf `Enrollment` (zusammengesetzter Schlüssel) lieferte bei einem Termin **ohne Anmeldung 1** statt 0.
+--
+
+[.solution]
+--
+**Lösung:** Eine **Schlüsselspalte** zählen:
+
+[source,sql]
+----
+count(e)             →  count((e.member_id, e.session_id))   -- Tupel aus zwei NULL zählt: 1
+count(e.member.id)   →  count(e.member_id)                   -- NULL wird nicht gezählt: 0
+----
+--

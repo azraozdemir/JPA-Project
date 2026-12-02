@@ -1,0 +1,50 @@
+name: Build and Deploy Presentation
+
+# Baut die AsciiDoc-Präsentation (praesentation/) mit Docker und veröffentlicht sie auf GitHub Pages:
+# https://azraozdemir.github.io/JPA-Project/
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'praesentation/**'
+      - '.github/workflows/build-and-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v7
+
+      - name: Präsentation mit Docker bauen
+        working-directory: praesentation
+        run: bash ./docker-convert.sh
+
+      - name: Pages einrichten
+        uses: actions/configure-pages@v6
+
+      - name: Webseite als Artefakt hochladen
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: praesentation/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v5
