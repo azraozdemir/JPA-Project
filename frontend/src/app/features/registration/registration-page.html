@@ -1,11 +1,11 @@
 <h1>Registrierung</h1>
 
 @if (registered(); as result) {
-  <section class="confirmation">
+  <section class="confirmation card">
     <h2>Registrierung erfolgreich</h2>
     <p class="success">
-      Willkommen, {{ result.member.firstName }} {{ result.member.lastName }}! Deine Mitgliedsnummer ist
-      <strong>{{ result.member.memberNumber }}</strong>.
+      Willkommen, {{ result.member.firstName }} {{ result.member.lastName }}! Deine Mitgliedsnummer
+      ist <strong>{{ result.member.memberNumber }}</strong>.
     </p>
     <dl>
       <dt>E-Mail</dt>
@@ -21,16 +21,21 @@
         <dd>{{ payment.amount | currency: 'EUR' }} für {{ payment.billingMonth }}</dd>
       }
     </dl>
-    <button type="button" (click)="restart()">Weiteres Mitglied registrieren</button>
+    <button type="button" class="primary" (click)="restart()">
+      Weiteres Mitglied registrieren
+    </button>
   </section>
 } @else {
   <ol class="steps">
     @for (label of steps; track label; let i = $index) {
-      <li [class.active]="step() === i + 1" [class.done]="step() > i + 1">{{ i + 1 }}. {{ label }}</li>
+      <li [class.active]="step() === i + 1" [class.done]="step() > i + 1">
+        <span class="num">{{ step() > i + 1 ? '✓' : i + 1 }}</span>
+        <span class="label">{{ label }}</span>
+      </li>
     }
   </ol>
 
-  <form [formRoot]="regForm" class="reg-form">
+  <form [formRoot]="regForm" class="reg-form card">
     @switch (step()) {
       @case (1) {
         <h2>Persönliche Daten</h2>
@@ -73,7 +78,7 @@
       @case (2) {
         <h2>Tarif auswählen</h2>
         @if (plans.isLoading()) {
-          <p>Tarife werden geladen …</p>
+          <p class="loading">Tarife werden geladen …</p>
         } @else if (plans.error()) {
           <p>Die Tarife konnten nicht geladen werden.</p>
         } @else {
@@ -82,7 +87,9 @@
             <select [formField]="regForm.planId">
               <option value="">Bitte wählen …</option>
               @for (plan of planList(); track plan.id) {
-                <option [value]="plan.id">{{ plan.name }} – {{ plan.monthlyPrice | currency: 'EUR' }} / Monat</option>
+                <option [value]="plan.id">
+                  {{ plan.name }} – {{ plan.monthlyPrice | currency: 'EUR' }} / Monat
+                </option>
               }
             </select>
           </label>
@@ -141,7 +148,10 @@
             <dd>{{ plan.name }} ({{ plan.monthlyPrice | currency: 'EUR' }} / Monat)</dd>
           }
           <dt>Erste Zahlung</dt>
-          <dd>{{ model().amount | currency: 'EUR' }} ({{ methodLabel(model().method) }}) für {{ billingMonth }}</dd>
+          <dd>
+            {{ model().amount | currency: 'EUR' }} ({{ methodLabel(model().method) }}) für
+            {{ billingMonth }}
+          </dd>
         </dl>
       }
     }
@@ -151,7 +161,7 @@
         <button type="button" (click)="back()">Zurück</button>
       }
       @if (step() < 4) {
-        <button type="button" (click)="next()">Weiter</button>
+        <button type="button" class="primary" (click)="next()">Weiter</button>
       } @else {
         <button type="submit" [disabled]="regForm().submitting()">Jetzt registrieren</button>
       }

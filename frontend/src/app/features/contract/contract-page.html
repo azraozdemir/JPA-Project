@@ -1,6 +1,6 @@
 <h1>Mein Vertrag</h1>
 
-<section class="selection">
+<section class="selection card">
   <label>
     Mitglied
     <select (change)="selectMember($any($event.target).value)">
@@ -15,7 +15,7 @@
 
   @if (selectedMemberId() !== null) {
     @if (memberDetail.isLoading()) {
-      <p>Verträge werden geladen …</p>
+      <p class="loading">Verträge werden geladen …</p>
     } @else if (memberDetail.hasValue()) {
       @if (contractList().length === 0) {
         <p class="hint">Dieses Mitglied hat keinen Vertrag.</p>
@@ -25,8 +25,8 @@
           <select (change)="selectContract($any($event.target).value)">
             @for (c of contractList(); track c.id) {
               <option [value]="c.id" [selected]="c.id === selectedContractId()">
-                #{{ c.id }} · {{ statusLabel(c.status) }} · {{ c.startDate }} – {{ c.endDate ?? 'unbefristet' }}
-                · {{ c.planName }}
+                #{{ c.id }} · {{ statusLabel(c.status) }} · {{ c.startDate }} –
+                {{ c.endDate ?? 'unbefristet' }} · {{ c.planName }}
               </option>
             }
           </select>
@@ -37,11 +37,14 @@
 </section>
 
 @if (loadedContract(); as c) {
-  <section>
-    <h2>Vertrag #{{ c.id }} – {{ c.memberName }}</h2>
+  <section class="card">
+    <div class="card-header">
+      <h2>Vertrag #{{ c.id }} – {{ c.memberName }}</h2>
+      <span class="badge status" [class.cancelled-badge]="c.status === 'CANCELLED'">{{
+        statusLabel(c.status)
+      }}</span>
+    </div>
     <dl>
-      <dt>Status</dt>
-      <dd [class.cancelled]="c.status === 'CANCELLED'">{{ statusLabel(c.status) }}</dd>
       <dt>Laufzeit</dt>
       <dd>{{ c.startDate }} – {{ c.endDate ?? 'unbefristet' }}</dd>
       @if (c.currentPlan; as plan) {
@@ -55,72 +58,96 @@
     </dl>
 
     <h3>Tarifzeiträume</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Tarif</th>
-          <th>Monatsbeitrag</th>
-          <th>Von</th>
-          <th>Bis</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (period of c.planPeriods; track period.validFrom) {
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>{{ period.planName }}</td>
-            <td>{{ period.monthlyPrice | currency: 'EUR' }}</td>
-            <td>{{ period.validFrom }}</td>
-            <td>{{ period.validTo ?? 'unbefristet' }}</td>
+            <th>Tarif</th>
+            <th class="num">Monatsbeitrag</th>
+            <th>Von</th>
+            <th>Bis</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (period of c.planPeriods; track period.validFrom) {
+            <tr>
+              <td>{{ period.planName }}</td>
+              <td class="num">{{ period.monthlyPrice | currency: 'EUR' }}</td>
+              <td>{{ period.validFrom }}</td>
+              <td>{{ period.validTo ?? 'unbefristet' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <section>
-    <h3>Zahlungen</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Abrechnungsmonat</th>
-          <th>Betrag</th>
-          <th>Bezahlt am</th>
-          <th>Art</th>
-          <th>Tarif</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (payment of c.payments; track payment.id) {
-          <tr [class.cancelled]="payment.status === 'CANCELLED'">
-            <td>{{ payment.billingMonth }}</td>
-            <td>{{ payment.amount | currency: 'EUR' }}</td>
-            <td>{{ payment.paymentDate }}</td>
-            <td>{{ methodLabel(payment.method) }}</td>
-            <td>{{ payment.planName }}</td>
-            <td>{{ paymentStatusLabel(payment.status) }}</td>
-            <td>
-              @if (payment.status === 'BOOKED') {
-                @if (paymentToCancel() === payment.id) {
-                  <span class="confirm">
-                    Wirklich stornieren?
-                    <button type="button" (click)="cancelPayment(payment.id)">Ja</button>
-                    <button type="button" (click)="paymentToCancel.set(null)">Nein</button>
-                  </span>
-                } @else {
-                  <button type="button" (click)="paymentToCancel.set(payment.id)">Stornieren</button>
-                }
-              }
-            </td>
-          </tr>
-        } @empty {
+  <section class="card">
+    <h2>Zahlungen</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td colspan="7">Noch keine Zahlungen.</td>
+            <th>Abrechnungsmonat</th>
+            <th class="num">Betrag</th>
+            <th>Bezahlt am</th>
+            <th>Art</th>
+            <th>Tarif</th>
+            <th>Status</th>
+            <th></th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (payment of c.payments; track payment.id) {
+            <tr [class.cancelled]="payment.status === 'CANCELLED'">
+              <td>{{ payment.billingMonth }}</td>
+              <td class="num">{{ payment.amount | currency: 'EUR' }}</td>
+              <td>{{ payment.paymentDate }}</td>
+              <td>{{ methodLabel(payment.method) }}</td>
+              <td>{{ payment.planName }}</td>
+              <td>
+                <span
+                  class="badge status"
+                  [class.cancelled-badge]="payment.status === 'CANCELLED'"
+                  >{{ paymentStatusLabel(payment.status) }}</span
+                >
+              </td>
+              <td class="row-actions">
+                @if (payment.status === 'BOOKED') {
+                  @if (paymentToCancel() === payment.id) {
+                    <span class="confirm">
+                      Wirklich stornieren?
+                      <button
+                        type="button"
+                        class="small danger"
+                        (click)="cancelPayment(payment.id)"
+                      >
+                        Ja
+                      </button>
+                      <button type="button" class="small" (click)="paymentToCancel.set(null)">
+                        Nein
+                      </button>
+                    </span>
+                  } @else {
+                    <button
+                      type="button"
+                      class="small danger-outline"
+                      (click)="paymentToCancel.set(payment.id)"
+                    >
+                      Stornieren
+                    </button>
+                  }
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-row">Noch keine Zahlungen.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
 
     <h3>Neue Zahlung erfassen</h3>
     <form [formRoot]="paymentForm" class="inline-form">
@@ -152,57 +179,70 @@
   </section>
 
   @if (isCancelled()) {
-    <p class="hint">Der Vertrag ist gekündigt – Tarifwechsel und Kündigung sind nicht mehr möglich.</p>
+    <p class="notice">
+      Der Vertrag ist gekündigt – Tarifwechsel und Kündigung sind nicht mehr möglich.
+    </p>
   } @else {
-    <section>
-      <h3>Tarif wechseln</h3>
-      <p class="hint">Der neue Tarif gilt ab dem nächsten Monat. Der laufende Monat bleibt unverändert.</p>
-      <form [formRoot]="planForm" class="inline-form">
-        <label>
-          Neuer Tarif *
-          <select [formField]="planForm.planId">
-            <option value="">Bitte wählen …</option>
-            @for (plan of selectablePlans(); track plan.id) {
-              <option [value]="plan.id">{{ plan.name }} – {{ plan.monthlyPrice | currency: 'EUR' }} / Monat</option>
-            }
-          </select>
-        </label>
-        <button type="submit" [disabled]="planForm().submitting()">Tarif wechseln</button>
-      </form>
-      @if (planForm.planId().touched()) {
-        @for (error of planForm.planId().errors(); track error.kind) {
-          <small class="field-error">{{ error.message }}</small>
-        }
-      }
-    </section>
-
-    <section>
-      <h3>Vertrag kündigen</h3>
-      <form [formRoot]="cancelForm" class="inline-form">
-        <label>
-          Enddatum *
-          <input type="date" [formField]="cancelForm.endDate" [min]="c.startDate" />
-        </label>
-        @if (!confirmCancel()) {
-          <button type="submit">Kündigen …</button>
-        }
-      </form>
-      @if (cancelForm.endDate().touched()) {
-        @for (error of cancelForm.endDate().errors(); track error.kind) {
-          <small class="field-error">{{ error.message }}</small>
-        }
-      }
-      @if (confirmCancel()) {
-        <p class="confirm">
-          Vertrag wirklich zum {{ cancelModel().endDate }} kündigen?
-          <button type="button" (click)="cancelContract()">Ja, kündigen</button>
-          <button type="button" (click)="confirmCancel.set(false)">Abbrechen</button>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Tarif wechseln</h2>
+        <p class="hint">
+          Der neue Tarif gilt ab dem nächsten Monat. Der laufende Monat bleibt unverändert.
         </p>
-      }
-    </section>
+        <form [formRoot]="planForm" class="inline-form">
+          <label class="grow">
+            Neuer Tarif *
+            <select [formField]="planForm.planId">
+              <option value="">Bitte wählen …</option>
+              @for (plan of selectablePlans(); track plan.id) {
+                <option [value]="plan.id">
+                  {{ plan.name }} – {{ plan.monthlyPrice | currency: 'EUR' }} / Monat
+                </option>
+              }
+            </select>
+          </label>
+          <button type="submit" [disabled]="planForm().submitting()">Tarif wechseln</button>
+        </form>
+        @if (planForm.planId().touched()) {
+          @for (error of planForm.planId().errors(); track error.kind) {
+            <small class="field-error">{{ error.message }}</small>
+          }
+        }
+      </section>
+
+      <section class="card danger-zone">
+        <h2>Vertrag kündigen</h2>
+        <p class="hint">Der Vertrag endet zum gewählten Datum.</p>
+        <form [formRoot]="cancelForm" class="inline-form">
+          <label class="grow">
+            Enddatum *
+            <input type="date" [formField]="cancelForm.endDate" [min]="c.startDate" />
+          </label>
+          @if (!confirmCancel()) {
+            <button type="submit" class="danger">Kündigen …</button>
+          }
+        </form>
+        @if (cancelForm.endDate().touched()) {
+          @for (error of cancelForm.endDate().errors(); track error.kind) {
+            <small class="field-error">{{ error.message }}</small>
+          }
+        }
+        @if (confirmCancel()) {
+          <p class="confirm confirm-box">
+            Vertrag wirklich zum {{ cancelModel().endDate }} kündigen?
+            <button type="button" class="small danger" (click)="cancelContract()">
+              Ja, kündigen
+            </button>
+            <button type="button" class="small" (click)="confirmCancel.set(false)">
+              Abbrechen
+            </button>
+          </p>
+        }
+      </section>
+    </div>
   }
 } @else if (contract.isLoading()) {
-  <p>Vertrag wird geladen …</p>
+  <p class="loading">Vertrag wird geladen …</p>
 } @else if (contract.error()) {
-  <p>Der Vertrag konnte nicht geladen werden.</p>
+  <p class="hint">Der Vertrag konnte nicht geladen werden.</p>
 }

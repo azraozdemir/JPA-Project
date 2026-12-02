@@ -1,62 +1,32 @@
-section {
-  margin-bottom: 2rem;
-}
-
 .filter {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
   align-items: end;
-  margin-bottom: 0.75rem;
-}
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--c-surface-muted);
+  border-radius: var(--radius);
 
-label {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.field-error {
-  color: #8a1f1f;
+  label {
+    min-width: 180px;
+  }
 }
 
 .hint {
-  color: #555;
+  margin: 0;
 }
 
-table {
-  border-collapse: collapse;
-  min-width: 480px;
-}
-
-th,
-td {
-  padding: 0.4rem 0.75rem;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
-
-.num {
-  text-align: right;
-}
-
-tfoot td {
-  font-weight: 600;
-  border-bottom: none;
-}
-
-tr.overdue {
-  background: #fdecec;
+tr.overdue td {
+  background: var(--c-danger-soft);
 }
 
 .badge {
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  background: #fff4d6;
-  color: #7a5b00;
+  background: var(--c-warning-soft);
+  color: var(--c-warning);
 }
 
 .badge-overdue {
-  background: #8a1f1f;
+  background: var(--c-danger);
   color: #fff;
 }

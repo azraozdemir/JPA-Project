@@ -1,30 +1,13 @@
 .room-form {
   display: grid;
-  gap: 0.5rem;
-  max-width: 320px;
-}
+  gap: 1rem;
+  max-width: 420px;
 
-label {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.field-error {
-  color: #8a1f1f;
+  button[type='submit'] {
+    justify-self: start;
+  }
 }
 
 .success {
-  color: #1f6a35;
-}
-
-table {
-  border-collapse: collapse;
-  min-width: 320px;
-}
-
-th,
-td {
-  padding: 0.4rem 0.75rem;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+  margin: 1rem 0 0;
 }

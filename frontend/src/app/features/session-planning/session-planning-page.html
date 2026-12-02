@@ -2,12 +2,12 @@
 
 @if (created(); as session) {
   <p class="success">
-    Termin „{{ session.courseName }}“ am {{ session.startTime.replace('T', ' ') }} im Raum {{ session.roomName }}
-    wurde angelegt. <a routerLink="/kursplan">Zum Kursplan</a>
+    Termin „{{ session.courseName }}“ am {{ session.startTime.replace('T', ' ') }} im Raum
+    {{ session.roomName }} wurde angelegt. <a routerLink="/kursplan">Zum Kursplan</a>
   </p>
 }
 
-<form [formRoot]="sessionForm" class="session-form">
+<form [formRoot]="sessionForm" class="session-form card">
   <label>
     Kurs *
     <select [formField]="sessionForm.courseId">

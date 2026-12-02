@@ -1,11 +1,11 @@
 <h1>Kursplan</h1>
 
-<section class="toolbar">
+<section class="toolbar card">
   <div class="week-nav">
-    <button type="button" (click)="previousWeek()" aria-label="Vorige Woche">‹</button>
-    <strong>{{ weekLabel() }}</strong>
-    <button type="button" (click)="nextWeek()" aria-label="Nächste Woche">›</button>
-    <button type="button" (click)="currentWeek()">Diese Woche</button>
+    <button type="button" class="icon" (click)="previousWeek()" aria-label="Vorige Woche">‹</button>
+    <strong class="week-label">{{ weekLabel() }}</strong>
+    <button type="button" class="icon" (click)="nextWeek()" aria-label="Nächste Woche">›</button>
+    <button type="button" class="small" (click)="currentWeek()">Diese Woche</button>
   </div>
 
   <label>
@@ -13,23 +13,32 @@
     <select (change)="selectMember($any($event.target).value)">
       <option value="">Bitte wählen …</option>
       @for (member of memberList(); track member.id) {
-        <option [value]="member.id">{{ member.lastName }} {{ member.firstName }} ({{ member.memberNumber }})</option>
+        <option [value]="member.id">
+          {{ member.lastName }} {{ member.firstName }} ({{ member.memberNumber }})
+        </option>
       }
     </select>
   </label>
 </section>
 
 @if (sessions.isLoading()) {
-  <p>Termine werden geladen …</p>
+  <p class="loading">Termine werden geladen …</p>
 } @else if (sessions.error()) {
-  <p>Die Termine konnten nicht geladen werden.</p>
+  <p class="hint">Die Termine konnten nicht geladen werden.</p>
 } @else {
   @for (day of days(); track day.date) {
     <section class="day">
       <h2>{{ day.label }}</h2>
       @for (session of day.sessions; track session.id) {
-        <article class="session" [class.full]="session.freeSlots <= 0" [class.booked]="isBooked(session.id)">
-          <div class="time">{{ time(session.startTime) }} – {{ time(session.endTime) }}</div>
+        <article
+          class="session"
+          [class.full]="session.freeSlots <= 0"
+          [class.booked]="isBooked(session.id)"
+        >
+          <div class="time">
+            <strong>{{ time(session.startTime) }}</strong>
+            <span>bis {{ time(session.endTime) }}</span>
+          </div>
           <div class="info">
             <strong>{{ session.courseName }}</strong>
             <span>{{ session.trainerName }} · {{ session.roomName }}</span>
@@ -38,19 +47,32 @@
             @if (session.freeSlots <= 0) {
               <span class="badge full-badge">Ausgebucht</span>
             } @else {
-              {{ session.freeSlots }} von {{ session.maxParticipants }} frei
+              <span>{{ session.freeSlots }} von {{ session.maxParticipants }} frei</span>
             }
+            <div class="meter" aria-hidden="true">
+              <span
+                [style.width.%]="
+                  ((session.maxParticipants - session.freeSlots) / session.maxParticipants) * 100
+                "
+              ></span>
+            </div>
           </div>
           <div class="actions">
             @if (selectedMemberId() !== null) {
               @if (isBooked(session.id)) {
-                <span class="badge booked-badge">Gebucht</span>
-                <button type="button" (click)="cancel(session)" [disabled]="busySessionId() === session.id">
+                <span class="badge booked-badge">✓ Gebucht</span>
+                <button
+                  type="button"
+                  class="small danger-outline"
+                  (click)="cancel(session)"
+                  [disabled]="busySessionId() === session.id"
+                >
                   Stornieren
                 </button>
               } @else {
                 <button
                   type="button"
+                  class="small primary"
                   (click)="book(session)"
                   [disabled]="session.freeSlots <= 0 || busySessionId() === session.id"
                 >

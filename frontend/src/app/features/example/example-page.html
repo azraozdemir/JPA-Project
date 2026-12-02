@@ -1,7 +1,7 @@
 <h1>Vorlage: Räume</h1>
 <p class="hint">Beispiel für Lesen (httpResource), Schreiben (HttpClient) und Signal Forms.</p>
 
-<section>
+<section class="card">
   <h2>Neuen Raum anlegen</h2>
   <form [formRoot]="roomForm" class="room-form">
     <label>
@@ -32,34 +32,36 @@
   }
 </section>
 
-<section>
+<section class="card">
   <h2>Räume ({{ roomList().length }}, Gesamtkapazität {{ totalCapacity() }})</h2>
   @if (rooms.isLoading()) {
-    <p>Lädt …</p>
+    <p class="loading">Lädt …</p>
   } @else if (rooms.error()) {
     <p>Die Räume konnten nicht geladen werden.</p>
   } @else {
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Kapazität</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (room of roomList(); track room.id) {
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>{{ room.id }}</td>
-            <td>{{ room.name }}</td>
-            <td>{{ room.capacity }}</td>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Kapazität</th>
           </tr>
-        } @empty {
-          <tr>
-            <td colspan="3">Noch keine Räume vorhanden.</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (room of roomList(); track room.id) {
+            <tr>
+              <td>{{ room.id }}</td>
+              <td>{{ room.name }}</td>
+              <td>{{ room.capacity }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3">Noch keine Räume vorhanden.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   }
 </section>

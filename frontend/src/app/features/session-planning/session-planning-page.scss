@@ -1,33 +1,38 @@
 .session-form {
   display: grid;
-  gap: 0.5rem;
-  max-width: 420px;
-}
-
-label {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.field-error {
-  color: #8a1f1f;
+  gap: 1rem;
+  max-width: 620px;
 }
 
 .success {
-  color: #1f6a35;
+  max-width: 620px;
+
+  a {
+    margin-left: 0.25rem;
+    font-weight: 600;
+    color: inherit;
+  }
 }
 
-.link {
+button.link {
   justify-self: start;
+  min-height: auto;
+  margin-top: -0.5rem;
   padding: 0;
-  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-primary);
   background: none;
-  color: #1f4f8a;
-  text-decoration: underline;
-  cursor: pointer;
+  border: none;
+
+  &:hover:not(:disabled) {
+    background: none;
+    text-decoration: underline;
+  }
 }
 
 button[type='submit'] {
   justify-self: start;
   margin-top: 0.5rem;
+  padding-inline: 1.5rem;
 }
