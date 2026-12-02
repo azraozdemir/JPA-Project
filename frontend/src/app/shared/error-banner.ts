@@ -19,19 +19,27 @@ import { ErrorService } from '../core/error.service';
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid #e5a3a3;
-      border-radius: 6px;
-      background: #fdecec;
-      color: #8a1f1f;
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid #f0b7b7;
+      border-left: 4px solid var(--c-danger);
+      border-radius: var(--radius);
+      background: var(--c-danger-soft);
+      color: var(--c-danger);
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
     }
     button {
+      min-height: 2rem;
+      width: 2rem;
+      padding: 0;
       border: none;
       background: none;
       font-size: 1.25rem;
-      cursor: pointer;
       color: inherit;
+    }
+    button:hover:not(:disabled) {
+      background: rgb(198 40 40 / 10%);
     }
   `,
 })

@@ -1,7 +1,7 @@
 <h1>Statistiken</h1>
 
 <!-- ---- Kursauslastung ---- -->
-<section>
+<section class="card">
   <h2>Kursauslastung pro Kurstermin</h2>
   <div class="filter">
     <label>
@@ -14,39 +14,41 @@
   </div>
 
   @if (utilization.isLoading()) {
-    <p>Lädt …</p>
+    <p class="loading">Lädt …</p>
   } @else if (utilization.error()) {
     <p>Die Kursauslastung konnte nicht geladen werden.</p>
   } @else if (utilizationRows().length === 0) {
     <p class="hint">Keine Kurstermine mit mindestens {{ utilizationModel().min }} Anmeldungen.</p>
   } @else {
-    <table>
-      <thead>
-        <tr>
-          <th>Kurs</th>
-          <th>Termin</th>
-          <th class="num">Anmeldungen</th>
-          <th class="num">Kapazität</th>
-          <th class="num">Auslastung</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of utilizationRows(); track row.sessionId) {
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>{{ row.courseName }}</td>
-            <td>{{ formatDateTime(row.startTime) }}</td>
-            <td class="num">{{ row.enrollmentCount }}</td>
-            <td class="num">{{ row.maxParticipants }}</td>
-            <td class="num">{{ row.utilizationPercent | number: '1.1-1' }} %</td>
+            <th>Kurs</th>
+            <th>Termin</th>
+            <th class="num">Anmeldungen</th>
+            <th class="num">Kapazität</th>
+            <th class="num">Auslastung</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (row of utilizationRows(); track row.sessionId) {
+            <tr>
+              <td>{{ row.courseName }}</td>
+              <td>{{ formatDateTime(row.startTime) }}</td>
+              <td class="num">{{ row.enrollmentCount }}</td>
+              <td class="num">{{ row.maxParticipants }}</td>
+              <td class="num">{{ row.utilizationPercent | number: '1.1-1' }} %</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   }
 </section>
 
 <!-- ---- Umsatz pro Tarif ---- -->
-<section>
+<section class="card">
   <h2>Umsatz pro Tarif</h2>
   <div class="filter">
     <label>
@@ -63,41 +65,43 @@
   </div>
 
   @if (revenue.isLoading()) {
-    <p>Lädt …</p>
+    <p class="loading">Lädt …</p>
   } @else if (revenue.error()) {
     <p>Der Umsatz konnte nicht geladen werden.</p>
   } @else if (revenueRows().length === 0) {
     <p class="hint">Im gewählten Zeitraum gibt es keine gebuchten Zahlungen.</p>
   } @else {
-    <table>
-      <thead>
-        <tr>
-          <th>Tarif</th>
-          <th class="num">Verträge</th>
-          <th class="num">Umsatz</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of revenueRows(); track row.planName) {
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>{{ row.planName }}</td>
-            <td class="num">{{ row.contractCount }}</td>
-            <td class="num">{{ row.revenue | currency: 'EUR' }}</td>
+            <th>Tarif</th>
+            <th class="num">Verträge</th>
+            <th class="num">Umsatz</th>
           </tr>
-        }
-      </tbody>
-      <tfoot>
-        <tr>
-          <td colspan="2">Gesamt</td>
-          <td class="num">{{ revenueTotal() | currency: 'EUR' }}</td>
-        </tr>
-      </tfoot>
-    </table>
+        </thead>
+        <tbody>
+          @for (row of revenueRows(); track row.planName) {
+            <tr>
+              <td>{{ row.planName }}</td>
+              <td class="num">{{ row.contractCount }}</td>
+              <td class="num">{{ row.revenue | currency: 'EUR' }}</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">Gesamt</td>
+            <td class="num">{{ revenueTotal() | currency: 'EUR' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   }
 </section>
 
 <!-- ---- Offene Forderungen ---- -->
-<section>
+<section class="card">
   <h2>Offene Forderungen</h2>
   <div class="filter">
     <label>
@@ -110,46 +114,50 @@
   </div>
 
   @if (openPayments.isLoading()) {
-    <p>Lädt …</p>
+    <p class="loading">Lädt …</p>
   } @else if (openPayments.error()) {
     <p>Die offenen Forderungen konnten nicht geladen werden.</p>
   } @else if (openRows().length === 0) {
     <p class="hint">Für diesen Monat gibt es keine offenen Forderungen.</p>
   } @else {
-    <table>
-      <thead>
-        <tr>
-          <th>Mitglied</th>
-          <th>Vertrag</th>
-          <th>Tarif</th>
-          <th class="num">Geschuldet</th>
-          <th class="num">Bezahlt</th>
-          <th class="num">Offen</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of openRows(); track row.contractId) {
-          <tr [class.overdue]="row.status === 'UEBERFAELLIG'">
-            <td>{{ row.memberName }}</td>
-            <td>#{{ row.contractId }}</td>
-            <td>{{ row.planName }}</td>
-            <td class="num">{{ row.owedAmount | currency: 'EUR' }}</td>
-            <td class="num">{{ row.paidAmount | currency: 'EUR' }}</td>
-            <td class="num">{{ row.openAmount | currency: 'EUR' }}</td>
-            <td>
-              <span class="badge" [class.badge-overdue]="row.status === 'UEBERFAELLIG'">{{ statusLabel(row) }}</span>
-            </td>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mitglied</th>
+            <th>Vertrag</th>
+            <th>Tarif</th>
+            <th class="num">Geschuldet</th>
+            <th class="num">Bezahlt</th>
+            <th class="num">Offen</th>
+            <th>Status</th>
           </tr>
-        }
-      </tbody>
-      <tfoot>
-        <tr>
-          <td colspan="5">Gesamt offen</td>
-          <td class="num">{{ openTotal() | currency: 'EUR' }}</td>
-          <td></td>
-        </tr>
-      </tfoot>
-    </table>
+        </thead>
+        <tbody>
+          @for (row of openRows(); track row.contractId) {
+            <tr [class.overdue]="row.status === 'UEBERFAELLIG'">
+              <td>{{ row.memberName }}</td>
+              <td>#{{ row.contractId }}</td>
+              <td>{{ row.planName }}</td>
+              <td class="num">{{ row.owedAmount | currency: 'EUR' }}</td>
+              <td class="num">{{ row.paidAmount | currency: 'EUR' }}</td>
+              <td class="num">{{ row.openAmount | currency: 'EUR' }}</td>
+              <td>
+                <span class="badge" [class.badge-overdue]="row.status === 'UEBERFAELLIG'">{{
+                  statusLabel(row)
+                }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">Gesamt offen</td>
+            <td class="num">{{ openTotal() | currency: 'EUR' }}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   }
 </section>
