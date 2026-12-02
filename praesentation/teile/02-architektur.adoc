@@ -36,8 +36,8 @@ public class RoomRepository {
 ----
 
 [%step]
-* Eigene Repository-Klassen, **kein Panache**
-* Abfragen in **JPQL als `TypedQuery`**, keine Criteria API, keine Named Queries
+* Eigene Repository-Klassen
+* Abfragen in **JPQL als `TypedQuery`**
 
 == LAZY, EAGER und `JOIN FETCH`
 
