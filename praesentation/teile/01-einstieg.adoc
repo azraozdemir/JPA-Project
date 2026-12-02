@@ -7,9 +7,6 @@ Webanwendung zur Verwaltung eines Fitnessstudios
 * Mitglieder buchen **Kurstermine**, die Trainer in den **Räumen** leiten
 * **Statistiken**: Kursauslastung, offene Forderungen, Umsatz pro Tarif
 
-[.small.muted]
-Quarkus · Hibernate ORM (JPA) · PostgreSQL · Angular
-
 [.demo]
 == Live-Demo
 

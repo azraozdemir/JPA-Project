@@ -1,4 +1,4 @@
-= GymFlow: JPA im Einsatz
+= GymFlow
 Azra · David · Lena · Sulejman · Hamlet
 :lang: de
 :imagesdir: images
@@ -14,9 +14,6 @@ Azra · David · Lena · Sulejman · Hamlet
 :revealjs_height: 720
 :customcss: theme.css
 :title-slide-background-color: #1f3b57
-
-// Reihenfolge der Teile = Reihenfolge der Präsentation (siehe teile/01-einstieg.adoc).
-// Jede Person bearbeitet nur ihre eigene Datei in teile/.
 
 include::teile/01-einstieg.adoc[]
 
